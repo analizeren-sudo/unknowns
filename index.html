@@ -19,7 +19,9 @@
 <meta name="twitter:image" content="https://theunknowns.xyz/og.png">
 <meta name="twitter:site" content="@unknownszec">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAFDElEQVR42u2dS28TMRSF7SS/iS0LhKA8BXTBSzxaEFLaCokfAguaIFSkUvUlYNENO4QQW35TZ8yucyz5aK6bpONpz1kF16TjufV3fO0Z27tZNPAnH/1g0JQPB+11oDz67KG+x3KXrEMVAnzG4pCuU6c/h7pO16nq9jqWW+ikTqUAKAAXW6OZuD9Mc9/mB+gBgzTfGfcjC8B/pLmPrPek3NXIdKhf+zT38XIq/LV5fqAeIAQpAFLxHmDh/pBxn9QheUA89vcGD2B5AMsJQjonANZ7zAOA+45ynzlSux+oBwhBCoBUpAf49nkeyn1WB/2A5QFQPl59Amz1p27kZHs/yWJkvfM4xg9J6wkVuVXEenxkPXXSh9QDhCAFQCrSA5DRlnkegzdY5ojWVhru379xde5/ZtPtwwbF0Tw+eB6b8yGsd4z7Q5KLVPIAIUhSAAr0AMv6rWWeJ9MPxiuPG+4vNdy/fOnWXBr599/P5Kh9unMIXLbM9RM/wB8Q7mN7g/IAIUhSAAr0AM/m6Ikf8Hke5gcNIMcvHy2U+yj8TvQDXHuY7BwA932a++SRIj90Sb5H3B/gurRXDxCCJAWgDA+I1loNa7aWcjbeP0Pu5/oBDuwnX8EPAnB8iH6Aa8vp+xDY86/1QD1ACJIUgDI8IJP1jj7j3z535H3B8SZr4HROH9vLynHsT7xBPUAIUgCkLj3A9B6WN7zDReaOxs+bsf+961c6Gftn5wTA9AmsGdC5HVhPDpnPtqoHCEEKgNRpHmDgvsknLPlEX+Qz53bI/cH7xrxBPUAIUgCkTj3AMb67rPzA577DVbQHuLnw3XI/1QOEIAVAKiYPYKCycI1CtOcm4A0NtvglqaQeIAQpAFK3eUAuuf1cqvQ+P5ihklcPEIIkBaBADwgmkhn2xQzn9G6F+VQK6gFCkKQAlOIBgdGJvBAVLLhrfjDd+wbhbpwFn8Pp6hkhvIaj33+aaz74nm47azCrQv+v3hMWgiQFoJQ8wMD3zD046f7MJecHdXsbTecQhLz7qR4gBCkAUjF5wCx8p2ewkJzAu05yAtPYn1w/a+MsPqEeIAQpAFKXHmAbvxu8gZy9xc5gme4Bc91i54gY9z/t/0gzvaqJH5ByU04QlAcIQZICUF4eYBi/R/vsk/2Wcf99Zzp7y6fzAwBkvN/n6XX0q328T8+GJH7g6rxylk+oBwhBCoDUqQdE41PCcYM3ROeuGLgfXAX5B8wX7X5Ljpf5ewxM8J37udwPrX4QDN7J545q9QAhSFIASlAM02hfaNgsbQT7vo2gHPeDG83n/AC8pEXsMxGtT7DzAxj3K1J+zMrh8IFj/J5KPUAIkhSAMvIAVDSub5/Td+ScRXbe1trqU6jU1MJ9pM9SEevhQqdbu3l+YJg7YmsJ6gFCkAIgFeMBxA8sZ2w5wv31N89OPj+4fS1Zv4T3AyJBeyefd1rzgOy1BPUAIUhSAEr3gECe8zGcrbg+ftFw/+5S56xnYtcTeQO0fXOy3Z4TMD8I8gAhSFIAeuQBJCcI8DIVPWO9Pkd3CNl9nLlmUAf1ACFIUgD67wEGP9h4+6oZ+y/fLHbsn5sfYE6AfN/88CXtB3VQDxCCJAXg/HoA8YNc9vUzJ3Dp8X4I6gFCkKQAXDgP2Hj3+uTz8sM7vR775+YEuE7w8f2WeoAQJCkACoCkACgAkgKgAEgKgAIgKQB90GgRXzqvfX7UAyQFQAGQFqr/EIiBZYLMKlAAAAAASUVORK5CYII=">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"
+  integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug"
+  crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <style>
 :root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -1480,7 +1482,8 @@ const WL_WINDOW_MS=3*24*60*60*1000;
       if(!r||!r.ok){
         const m={closed:"Applications just closed.",
                  owned:"That address was already entered from another device. Use the device you applied from, or a different address.",
-                 full:"The list is full."}[r&&r.error]||"That didn't pass validation.";
+                 full:"The list is full.",
+                 slow:"Too many tries from here. Wait an hour and come back."}[r&&r.error]||"That didn't pass validation.";
         say(m,"err");return;}
       const d={handle,addr,kind:addrKind(addr)};remember(d);showDone(d);refresh();
     }catch(err){say("Didn't go through. Try once more.","err");}
