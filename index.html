@@ -76,6 +76,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--phos);outline-offse
   border-bottom:0;padding:10px 13px;border:1px solid transparent;transition:color .13s,border-color .13s}
 .topbar nav a:hover{color:var(--phos);border-color:var(--edge)}
 .topbar nav a.on{color:var(--phos);border-color:var(--phos-d)}
+/* APPLY sits forward of the rest of the bar */
+.topbar nav a.cta{color:var(--phos);border-color:var(--phos-d);
+  background:linear-gradient(180deg,rgba(53,240,160,.10),rgba(53,240,160,.03));
+  box-shadow:0 0 0 1px rgba(53,240,160,.10),0 0 14px rgba(53,240,160,.12)}
+.topbar nav a.cta:hover,.topbar nav a.cta.on{background:var(--phos);color:#04120B;
+  border-color:var(--phos);box-shadow:0 0 18px rgba(53,240,160,.28)}
 .view[hidden]{display:none}
 .routewrap{padding-block:clamp(44px,8vw,86px)}
 .routewrap .eyebrow{margin-bottom:22px}
@@ -256,11 +262,20 @@ button.act:hover{background:var(--phos);color:#04120B}
   border:1px solid var(--edge);padding:9px 13px;cursor:pointer}
 .lbclose:hover{color:var(--bone)}
 .lbnav{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+html.lbopen,html.lbopen body{overflow:hidden}
+/* phone: the whole panel fits on screen — PREV/NEXT never below the fold */
 @media(max-width:700px){
-  .lbox{grid-template-columns:1fr;max-height:86vh;overflow:auto}
+  #lb{padding:calc(var(--gut) + 44px) var(--gut) var(--gut);align-items:flex-start}
+  .lbox{grid-template-columns:1fr;max-height:none;overflow:hidden}
   .lbpic{border-right:0;border-bottom:1px solid var(--edge);
-    width:100%;height:auto;aspect-ratio:1}
-  .lbinfo{height:auto;overflow:visible}}
+    width:min(100%,var(--lbart,38vh));height:auto;aspect-ratio:1;justify-self:center}
+  .lbinfo{height:auto;overflow:visible;padding:11px 13px}
+  .lbinfo .no{font-size:15px}
+  .lbinfo .kind{margin-bottom:8px}
+  .lbtr div{padding:3px 9px}
+  .lbtr dt{font-size:8.5px}
+  .lbtr dd{font-size:11px}
+  .lbnav{padding-top:10px}}
 
 /* ---------- admin ---------- */
 .astats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;
@@ -340,6 +355,16 @@ body.cursoff,body.cursoff *{cursor:none!important}
   background:rgba(4,6,9,.97);border-top:1px solid var(--phos-d);
   padding:14px var(--gut) calc(14px + env(safe-area-inset-bottom,0px));
   font-size:14px;max-height:52vh;overflow:auto}
+#termbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;margin:-4px 0 10px;padding:4px 0 8px;
+  background:rgba(4,6,9,.97);border-bottom:1px solid var(--edge)}
+#termtag{font-family:var(--fd);font-size:9.5px;letter-spacing:.18em;color:var(--ash)}
+#termx{font-family:var(--fd);font-size:10.5px;letter-spacing:.14em;color:var(--phos);
+  background:transparent;border:1px solid var(--phos-d);padding:8px 12px;cursor:pointer;
+  transition:background .14s,color .14s}
+#termx u{text-decoration:none;color:var(--ash);margin-left:5px}
+#termx:hover,#termx:focus-visible{background:var(--phos);color:#04120B;border-color:var(--phos)}
+#termx:hover u,#termx:focus-visible u{color:#04120B}
 #termout{margin:0 0 9px;white-space:pre-wrap;color:var(--phos);font-size:13.5px;line-height:1.55}
 #termline{display:flex;gap:9px;align-items:center}
 #termline span{color:var(--phos)}
@@ -402,14 +427,13 @@ footer{border-top:1px solid var(--edge);padding-block:38px 56px;
   .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .arow{grid-template-columns:1fr;gap:9px}
   .arow .btns{justify-content:flex-start}
-  .lbox{max-height:84vh}
   .hint{right:auto;left:var(--gut)}
   .topbar{padding:12px var(--gut);gap:10px;flex-wrap:nowrap}
-  .topbar nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;gap:2px}
-  .topbar nav::-webkit-scrollbar{display:none}
-  .topbar nav a{font-size:11px;padding:8px 8px;letter-spacing:.10em;white-space:nowrap}
-  .topbar nav a.xl{padding:8px 11px;font-size:11px;margin-left:3px}
+  /* on a phone the bar carries only what people act on */
+  .topbar nav{flex-wrap:nowrap;gap:5px}
+  .topbar nav a[data-jump]{display:none}
+  .topbar nav a{font-size:11px;padding:9px 10px;letter-spacing:.10em;white-space:nowrap}
+  .topbar nav a.xl{padding:9px 11px;font-size:12px;margin-left:2px}
   .brand{flex:none}
 }
 @media(max-width:430px){
@@ -451,7 +475,7 @@ footer{border-top:1px solid var(--edge);padding-block:38px 56px;
   <nav>
     <a href="#/" data-jump="signal">RESIDUE</a>
     <a href="#/" data-jump="archive">ARCHIVE</a>
-    <a href="#/apply" data-r="apply">APPLY</a>
+    <a class="cta" href="#/apply" data-r="apply">APPLY</a>
     <a href="#/checker" data-r="checker">CHECKER</a>
     <a class="xl" href="https://x.com/unknownszec" target="_blank" rel="noopener">X ↗</a>
   </nav>
@@ -719,6 +743,10 @@ footer{border-top:1px solid var(--edge);padding-block:38px 56px;
 
 <div class="hint" id="hint" role="button" tabindex="0"><u>&gt;_</u> OPEN TERMINAL</div>
 <div id="term" hidden>
+  <div id="termbar">
+    <span id="termtag">&gt;_ RELAY</span>
+    <button type="button" id="termx" aria-label="Close terminal">✕ CLOSE <u>ESC</u></button>
+  </div>
   <pre id="termout">UNKNOWNS relay v0.9 — type: help</pre>
   <div id="termline"><span>&gt;</span><input id="termin" autocomplete="off" spellcheck="false" aria-label="terminal input"></div>
 </div>
@@ -1308,16 +1336,27 @@ route();
      so the panel never shows a black band or an empty strip */
   function fitSquare(){
     if(lb.hidden)return;
-    if(!matchMedia("(min-width:701px)").matches){pic.style.width="";pic.style.height="";return;}
-    pic.style.width="1px";pic.style.height="1px";
-    const h=info.offsetHeight;
-    pic.style.width=h+"px";pic.style.height=h+"px";
+    const box=document.querySelector(".lbox");
+    if(matchMedia("(min-width:701px)").matches){
+      box.style.removeProperty("--lbart");
+      pic.style.width="1px";pic.style.height="1px";
+      const h=info.offsetHeight;
+      pic.style.width=h+"px";pic.style.height=h+"px";
+      return;
+    }
+    /* phone: shrink the art until the data and the PREV/NEXT row fit on screen */
+    pic.style.width="";pic.style.height="";
+    const cs=getComputedStyle(lb);
+    const avail=lb.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+    box.style.setProperty("--lbart","0px");
+    const art=Math.max(120,Math.min(box.clientWidth,avail-info.offsetHeight-2));
+    box.style.setProperty("--lbart",art+"px");
   }
   addEventListener("resize",fitSquare);
   let cur=-1,last=null;
   function show(i){
     const c=CELLS[i];if(!c)return;
-    cur=i;lb.hidden=false;
+    cur=i;lb.hidden=false;document.documentElement.classList.add("lbopen");
     no.innerHTML='#<span class="censor"><i>█</i><i>█</i><i>█</i><i>█</i></span>';
     kind.textContent=c.rare?c.tier:"STANDARD";
     kind.className="kind"+(c.rare?" rare":"");
@@ -1329,7 +1368,8 @@ route();
     fitSquare();
     materialize(cv,c.g,520);
   }
-  function close(){lb.hidden=true;if(last&&last.focus)last.focus();}
+  function close(){lb.hidden=true;document.documentElement.classList.remove("lbopen");
+    if(last&&last.focus)last.focus();}
   grid.addEventListener("click",e=>{
     const cell=e.target.closest(".cell");if(!cell)return;
     last=cell;show(+cell.dataset.i);});
@@ -1664,6 +1704,7 @@ const WL_WINDOW_MS=3*24*60*60*1000;
   function close(){term.hidden=true;hint.hidden=false;}
   hint.addEventListener("click",open);
   hint.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")open();});
+  document.getElementById("termx").addEventListener("click",close);
   addEventListener("keydown",e=>{
     if(e.key==="`"){e.preventDefault();term.hidden?open():close();}
     if(e.key==="Escape"&&!term.hidden)close();});
