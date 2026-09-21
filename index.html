@@ -1545,43 +1545,61 @@ const WL_WINDOW_MS=3*24*60*60*1000;
     load();}
 
   /* sign-in gate for /control */
-  function gate(){
+  function gate(err){
     const v=$("v-control");
     v.innerHTML='<p class="eyebrow"><b>/control</b> SIGN IN <i></i></p>'+
-      '<div class="chk"><div class="field"><label for="ad-mail">EMAIL</label>'+
-      '<input id="ad-mail" autocomplete="email" placeholder="you@example.com"></div>'+
-      '<button class="act" type="button" id="ad-go" style="width:100%">Send sign-in link</button>'+
+      '<div class="chk">'+
+      '<div class="field"><label for="ad-mail">EMAIL</label>'+
+      '<input id="ad-mail" type="email" autocomplete="username" spellcheck="false"></div>'+
+      '<div class="field"><label for="ad-pass">PASSWORD</label>'+
+      '<input id="ad-pass" type="password" autocomplete="current-password"></div>'+
+      '<button class="act" type="button" id="ad-go" style="width:100%">Sign in</button>'+
       '<p class="msg" id="ad-msg"></p></div>';
-    $("ad-go").addEventListener("click",async()=>{
-      const email=$("ad-mail").value.trim();
-      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
-        $("ad-msg").textContent="That isn't an email address.";
-        $("ad-msg").className="msg err";return;}
-      $("ad-msg").className="msg";$("ad-msg").textContent="Sending…";
-      const{error}=await SB.auth.signInWithOtp({email,
-        options:{emailRedirectTo:location.origin+"/#/control"}});
-      $("ad-msg").textContent=error?"Couldn't send the link.":"Link sent. Check your inbox.";
-      $("ad-msg").className="msg"+(error?" err":" ok");});}
+    const m=$("ad-msg");
+    if(err){m.textContent=err;m.className="msg err";}
+    async function go(){
+      const email=$("ad-mail").value.trim(), pass=$("ad-pass").value;
+      if(!email||!pass){m.textContent="Both fields are required.";m.className="msg err";return;}
+      m.className="msg";m.textContent="Checking…";
+      $("ad-go").disabled=true;
+      const{error}=await SB.auth.signInWithPassword({email,password:pass});
+      $("ad-go").disabled=false;
+      if(error){m.textContent="Wrong email or password.";m.className="msg err";return;}
+      location.hash="#/control";location.reload();
+    }
+    $("ad-go").addEventListener("click",go);
+    $("ad-pass").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go();}});
+  }
 
   (async function(){
     if(!SB){
       say("Can't reach the list from this browser. An extension may be blocking it.");
       const c=$("ck-msg");if(c)c.textContent="Can't reach the list from this browser.";
+      gate("Can't reach the sign-in service from this browser.");
       return;}
     await refresh();
     const saved=recall();if(saved)showDone(saved);
     setInterval(refresh,60000);
     const{data:{session}}=await SB.auth.getSession();
-    if(session&&/access_token|type=magiclink/.test(location.hash)){
-      history.replaceState(null,"","/#/control");route();}
     if(!session){gate();return;}
+    /* a session alone proves nothing — the admins table decides, and the
+       database enforces it on every read regardless of what this code does */
     let admin=false;
     try{const{data:rowsData}=await SB.from("admins").select("email").limit(1);
       admin=!!(rowsData&&rowsData.length);}catch(e){}
-    if(!admin){gate();return;}
+    if(!admin){
+      await SB.auth.signOut();
+      gate("That account has no access here.");
+      return;}
     IS_ADMIN=true;
     document.querySelector(".topbar nav").insertAdjacentHTML("afterbegin",
       '<a href="#/control" data-r="control">CONTROL</a>');
+    const tools=document.querySelectorAll("#v-control .atools")[1];
+    if(tools){
+      const out=document.createElement("button");
+      out.className="act";out.type="button";out.textContent="Sign out";
+      out.addEventListener("click",async()=>{await SB.auth.signOut();location.reload();});
+      tools.append(out);}
     route();initAdmin();
   })();
 })();
