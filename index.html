@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="1,111 faces reconstructed from the noise of a private network. Nobody knows whose.">
 <meta name="twitter:image" content="https://theunknowns.xyz/og.png">
 <meta name="twitter:site" content="@unknownszec">
-<link rel="icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAFDElEQVR42u2dS28TMRSF7SS/iS0LhKA8BXTBSzxaEFLaCokfAguaIFSkUvUlYNENO4QQW35TZ8yucyz5aK6bpONpz1kF16TjufV3fO0Z27tZNPAnH/1g0JQPB+11oDz67KG+x3KXrEMVAnzG4pCuU6c/h7pO16nq9jqWW+ikTqUAKAAXW6OZuD9Mc9/mB+gBgzTfGfcjC8B/pLmPrPek3NXIdKhf+zT38XIq/LV5fqAeIAQpAFLxHmDh/pBxn9QheUA89vcGD2B5AMsJQjonANZ7zAOA+45ynzlSux+oBwhBCoBUpAf49nkeyn1WB/2A5QFQPl59Amz1p27kZHs/yWJkvfM4xg9J6wkVuVXEenxkPXXSh9QDhCAFQCrSA5DRlnkegzdY5ojWVhru379xde5/ZtPtwwbF0Tw+eB6b8yGsd4z7Q5KLVPIAIUhSAAr0AMv6rWWeJ9MPxiuPG+4vNdy/fOnWXBr599/P5Kh9unMIXLbM9RM/wB8Q7mN7g/IAIUhSAAr0AM/m6Ikf8Hke5gcNIMcvHy2U+yj8TvQDXHuY7BwA932a++SRIj90Sb5H3B/gurRXDxCCJAWgDA+I1loNa7aWcjbeP0Pu5/oBDuwnX8EPAnB8iH6Aa8vp+xDY86/1QD1ACJIUgDI8IJP1jj7j3z535H3B8SZr4HROH9vLynHsT7xBPUAIUgCkLj3A9B6WN7zDReaOxs+bsf+961c6Gftn5wTA9AmsGdC5HVhPDpnPtqoHCEEKgNRpHmDgvsknLPlEX+Qz53bI/cH7xrxBPUAIUgCkTj3AMb67rPzA577DVbQHuLnw3XI/1QOEIAVAKiYPYKCycI1CtOcm4A0NtvglqaQeIAQpAFK3eUAuuf1cqvQ+P5ihklcPEIIkBaBADwgmkhn2xQzn9G6F+VQK6gFCkKQAlOIBgdGJvBAVLLhrfjDd+wbhbpwFn8Pp6hkhvIaj33+aaz74nm47azCrQv+v3hMWgiQFoJQ8wMD3zD046f7MJecHdXsbTecQhLz7qR4gBCkAUjF5wCx8p2ewkJzAu05yAtPYn1w/a+MsPqEeIAQpAFKXHmAbvxu8gZy9xc5gme4Bc91i54gY9z/t/0gzvaqJH5ByU04QlAcIQZICUF4eYBi/R/vsk/2Wcf99Zzp7y6fzAwBkvN/n6XX0q328T8+GJH7g6rxylk+oBwhBCoDUqQdE41PCcYM3ROeuGLgfXAX5B8wX7X5Ljpf5ewxM8J37udwPrX4QDN7J545q9QAhSFIASlAM02hfaNgsbQT7vo2gHPeDG83n/AC8pEXsMxGtT7DzAxj3K1J+zMrh8IFj/J5KPUAIkhSAMvIAVDSub5/Td+ScRXbe1trqU6jU1MJ9pM9SEevhQqdbu3l+YJg7YmsJ6gFCkAIgFeMBxA8sZ2w5wv31N89OPj+4fS1Zv4T3AyJBeyefd1rzgOy1BPUAIUhSAEr3gECe8zGcrbg+ftFw/+5S56xnYtcTeQO0fXOy3Z4TMD8I8gAhSFIAeuQBJCcI8DIVPWO9Pkd3CNl9nLlmUAf1ACFIUgD67wEGP9h4+6oZ+y/fLHbsn5sfYE6AfN/88CXtB3VQDxCCJAXg/HoA8YNc9vUzJ3Dp8X4I6gFCkKQAXDgP2Hj3+uTz8sM7vR775+YEuE7w8f2WeoAQJCkACoCkACgAkgKgAEgKgAIgKQB90GgRXzqvfX7UAyQFQAGQFqr/EIiBZYLMKlAAAAAASUVORK5CYII=">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
 :root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -64,16 +64,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--phos);outline-offse
 
 /* ---------- topbar ---------- */
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  padding:13px var(--gut);background:rgba(5,7,10,.88);
-  border-bottom:1px solid var(--edge);backdrop-filter:blur(7px)}
-.brand{font-family:var(--fd);font-weight:700;font-size:15px;letter-spacing:.02em;
-  color:var(--bone);border-bottom:0}
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding:20px var(--gut);background:rgba(5,7,10,.92);
+  border-bottom:1px solid var(--edge);backdrop-filter:blur(8px)}
+.brand{font-family:var(--fd);font-weight:700;font-size:clamp(19px,2.6vw,24px);
+  letter-spacing:.02em;color:var(--bone);border-bottom:0;
+  text-shadow:1px 0 0 rgba(255,77,109,.45),-1px 0 0 rgba(53,240,160,.45)}
 .brand:hover{color:var(--phos)}
-.topbar nav{display:flex;gap:4px;flex-wrap:wrap}
-.topbar nav a{font-family:var(--fd);font-size:10px;letter-spacing:.15em;color:var(--ash);
-  border-bottom:0;padding:7px 10px;border:1px solid transparent}
-.topbar nav a:hover{color:var(--bone)}
+.topbar nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.topbar nav a{font-family:var(--fd);font-size:12px;letter-spacing:.16em;color:#C3D2CC;
+  border-bottom:0;padding:10px 13px;border:1px solid transparent;transition:color .13s,border-color .13s}
+.topbar nav a:hover{color:var(--phos);border-color:var(--edge)}
 .topbar nav a.on{color:var(--phos);border-color:var(--phos-d)}
 .view[hidden]{display:none}
 .routewrap{padding-block:clamp(44px,8vw,86px)}
@@ -112,8 +113,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--phos);outline-offse
 .xbtn{display:inline-block;font-family:var(--fd);font-size:11px;letter-spacing:.14em;
   border:1px solid var(--phos-d);color:var(--phos);padding:12px 18px;margin-top:16px}
 .xbtn:hover{background:var(--phos);color:#04120B}
-.topbar nav a.xl{color:var(--phos);font-size:13px;letter-spacing:.10em;
-  border:1px solid var(--phos-d);padding:7px 13px;margin-left:6px}
+.topbar nav a.xl{color:var(--phos);font-size:14px;letter-spacing:.10em;
+  border:1px solid var(--phos-d);padding:10px 16px;margin-left:8px}
 .topbar nav a.xl:hover{background:var(--phos);color:#04120B;border-color:var(--phos)}
 .ans{font-size:12.5px;color:#9FB0AA;margin-top:6px;font-style:italic}
 
@@ -403,6 +404,13 @@ footer{border-top:1px solid var(--edge);padding-block:38px 56px;
   .arow .btns{justify-content:flex-start}
   .lbox{max-height:84vh}
   .hint{right:auto;left:var(--gut)}
+  .topbar{padding:12px var(--gut);gap:10px;flex-wrap:nowrap}
+  .topbar nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;gap:2px}
+  .topbar nav::-webkit-scrollbar{display:none}
+  .topbar nav a{font-size:11px;padding:8px 8px;letter-spacing:.10em;white-space:nowrap}
+  .topbar nav a.xl{padding:8px 11px;font-size:11px;margin-left:3px}
+  .brand{flex:none}
 }
 @media(max-width:430px){
   .agrid{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1257,8 +1265,12 @@ const SND=(function(){
   setTimeout(done,20000);
 })();
 
-const SB=window.supabase.createClient("https://djbmtbnodnrfiuejznex.supabase.co","sb_publishable_8MZG4J7GEGIJkQKKo-ti4w_VJdE5uuI");
-async function rpc(fn,args){const{data,error}=await SB.rpc(fn,args||{});
+/* the gallery must render even if the data library is blocked */
+const SB=(window.supabase&&window.supabase.createClient)
+  ? window.supabase.createClient("https://djbmtbnodnrfiuejznex.supabase.co","sb_publishable_8MZG4J7GEGIJkQKKo-ti4w_VJdE5uuI") : null;
+async function rpc(fn,args){
+  if(!SB)throw new Error("offline");
+  const{data,error}=await SB.rpc(fn,args||{});
   if(error)throw error;return data;}
 
 /* ============ router ============ */
@@ -1267,7 +1279,6 @@ let IS_ADMIN=false;
 function route(){
   let h=(location.hash||"").replace(/^#\/?/,"").toLowerCase();
   if(!VIEWS[h])h="home";
-  if(h==="control"&&!IS_ADMIN)h="home";
   for(const k in VIEWS)document.getElementById(VIEWS[k]).hidden=(k!==h);
   document.querySelectorAll(".topbar nav a").forEach(a=>
     a.classList.toggle("on",a.dataset.r===h));
@@ -1365,6 +1376,15 @@ const WL_WINDOW_MS=3*24*60*60*1000;
     const v=aIn.value.trim();kindEl.textContent=ADDR.test(v)?("· "+addrKind(v)):"";});
 
   function say(t,cls){msg.textContent=t;msg.className="msg"+(cls?" "+cls:"");}
+  function editToken(){
+    let t=null;
+    try{t=localStorage.getItem("unk-tok");}catch(e){}
+    if(!t){
+      const a=new Uint8Array(24);crypto.getRandomValues(a);
+      t=[...a].map(b=>b.toString(16).padStart(2,"0")).join("");
+      try{localStorage.setItem("unk-tok",t);}catch(e){}
+    }
+    return t;}
   function remember(d){try{localStorage.setItem("unk-wl",JSON.stringify(d));}catch(e){}}
   function recall(){try{return JSON.parse(localStorage.getItem("unk-wl")||"null");}catch(e){return null;}}
   function showDone(d){
@@ -1416,10 +1436,12 @@ const WL_WINDOW_MS=3*24*60*60*1000;
     btn.disabled=true;say("Sending…");
     try{
       const r=await rpc("apply_whitelist",{p_key:addrKey(addr),p_handle:handle,
-        p_addr:addr,p_kind:addrKind(addr),p_answer:answer});
+        p_addr:addr,p_kind:addrKind(addr),p_answer:answer,p_token:editToken()});
       if(!r||!r.ok){
-        say(r&&r.error==="closed"?"Applications just closed.":"That didn't pass validation.","err");
-        return;}
+        const m={closed:"Applications just closed.",
+                 owned:"That address was already entered from another device. Use the device you applied from, or a different address.",
+                 full:"The list is full."}[r&&r.error]||"That didn't pass validation.";
+        say(m,"err");return;}
       const d={handle,addr,kind:addrKind(addr)};remember(d);showDone(d);refresh();
     }catch(err){say("Didn't go through. Try once more.","err");}
     finally{btn.disabled=false;}});
@@ -1542,10 +1564,16 @@ const WL_WINDOW_MS=3*24*60*60*1000;
       $("ad-msg").className="msg"+(error?" err":" ok");});}
 
   (async function(){
+    if(!SB){
+      say("Can't reach the list from this browser. An extension may be blocking it.");
+      const c=$("ck-msg");if(c)c.textContent="Can't reach the list from this browser.";
+      return;}
     await refresh();
     const saved=recall();if(saved)showDone(saved);
     setInterval(refresh,60000);
     const{data:{session}}=await SB.auth.getSession();
+    if(session&&/access_token|type=magiclink/.test(location.hash)){
+      history.replaceState(null,"","/#/control");route();}
     if(!session){gate();return;}
     let admin=false;
     try{const{data:rowsData}=await SB.from("admins").select("email").limit(1);
