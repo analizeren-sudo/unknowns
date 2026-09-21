@@ -1,0 +1,1680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UNKNOWNS</title>
+<meta name="description" content="1,111 faces reconstructed from the noise of a private network. Nobody knows whose.">
+<meta name="theme-color" content="#05070A">
+<link rel="canonical" href="https://theunknowns.xyz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UNKNOWNS">
+<meta property="og:title" content="UNKNOWNS — you are in here somewhere">
+<meta property="og:description" content="1,111 faces reconstructed from the noise of a private network. Nobody knows whose.">
+<meta property="og:url" content="https://theunknowns.xyz/">
+<meta property="og:image" content="https://theunknowns.xyz/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UNKNOWNS — you are in here somewhere">
+<meta name="twitter:description" content="1,111 faces reconstructed from the noise of a private network. Nobody knows whose.">
+<meta name="twitter:image" content="https://theunknowns.xyz/og.png">
+<meta name="twitter:site" content="@unknownszec">
+<link rel="icon" href="/favicon.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Share+Tech+Mono&display=swap">
+<style>
+:root{
+  --void:#05070A; --carbon:#0B0F14; --edge:#16202A;
+  --ash:#6E8089; --bone:#DDE8E3; --phos:#35F0A0;
+  --phos-d:#127A52; --amber:#FFB020; --alert:#FF4D6D;
+  --fd:'Silkscreen','Courier New',monospace;
+  --fm:'Share Tech Mono','Courier New',monospace;
+  --gut:clamp(16px,5vw,40px);
+}
+*{box-sizing:border-box}
+html{height:100%}
+body{
+  margin:0;background:var(--void);color:var(--bone);
+  font-family:var(--fm);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+canvas{display:block}
+a{color:var(--phos);text-decoration:none;border-bottom:1px solid rgba(53,240,160,.3)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--phos);outline-offset:3px}
+
+/* ---------- ambient layers ---------- */
+#rain{position:fixed;inset:0;z-index:0;opacity:.30;pointer-events:none}
+#crt{position:fixed;inset:0;z-index:90;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse at 50% 40%,transparent 42%,rgba(0,0,0,.72) 100%);
+  mix-blend-mode:multiply}
+#crt::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent,rgba(53,240,160,.045),transparent);
+  height:36%;animation:sweep 7.5s linear infinite}
+@keyframes sweep{0%{transform:translateY(-120%)}100%{transform:translateY(400%)}}
+
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:13px var(--gut);background:rgba(5,7,10,.88);
+  border-bottom:1px solid var(--edge);backdrop-filter:blur(7px)}
+.brand{font-family:var(--fd);font-weight:700;font-size:15px;letter-spacing:.02em;
+  color:var(--bone);border-bottom:0}
+.brand:hover{color:var(--phos)}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap}
+.topbar nav a{font-family:var(--fd);font-size:10px;letter-spacing:.15em;color:var(--ash);
+  border-bottom:0;padding:7px 10px;border:1px solid transparent}
+.topbar nav a:hover{color:var(--bone)}
+.topbar nav a.on{color:var(--phos);border-color:var(--phos-d)}
+.view[hidden]{display:none}
+.routewrap{padding-block:clamp(44px,8vw,86px)}
+.routewrap .eyebrow{margin-bottom:22px}
+
+/* ---------- countdown + tasks ---------- */
+.cdwrap{border:1px solid var(--phos-d);background:linear-gradient(180deg,rgba(53,240,160,.06),transparent 70%);
+  padding:clamp(18px,3.5vw,26px);margin-bottom:26px;max-width:560px}
+.cdlbl{font-family:var(--fd);font-size:9.5px;letter-spacing:.18em;color:var(--ash);margin:0 0 12px}
+.cd{display:flex;gap:clamp(8px,2.5vw,18px);flex-wrap:wrap}
+.cd div{text-align:center;min-width:52px}
+.cd b{display:block;font-family:var(--fd);font-size:clamp(20px,5.5vw,32px);color:var(--phos);
+  font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.cd i{font-style:normal;font-family:var(--fd);font-size:8.5px;letter-spacing:.14em;color:var(--ash)}
+.cdnote{font-size:13px;color:var(--ash);margin:14px 0 0}
+.tally{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.tally b{font-family:var(--fd);font-size:clamp(22px,5vw,30px);color:var(--bone);font-weight:700;
+  font-variant-numeric:tabular-nums}
+.tally span{font-family:var(--fd);font-size:10px;letter-spacing:.14em;color:var(--ash)}
+.tallysub{font-size:13.5px;color:var(--phos);margin:0 0 24px}
+
+.tasks{border:1px solid var(--edge);margin-bottom:22px;max-width:560px}
+.task{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+  padding:13px 15px;border-bottom:1px solid var(--edge)}
+.task:last-child{border-bottom:0}
+.task input{width:17px;height:17px;accent-color:#35F0A0;flex:none;margin:0;cursor:pointer}
+.task label{font-family:var(--fm);font-size:14px;color:#B9C7C1;letter-spacing:0;margin:0;cursor:pointer}
+.task .lk{font-family:var(--fd);font-size:9px;letter-spacing:.12em;color:var(--phos);
+  border:1px solid var(--phos-d);padding:6px 9px;border-bottom:1px solid var(--phos-d);white-space:nowrap}
+.task .lk:hover{background:var(--phos);color:#04120B}
+.wl textarea{width:100%;background:#04080B;border:1px solid var(--edge);color:var(--bone);
+  font-family:var(--fm);font-size:15px;padding:12px 13px;outline:none;min-height:92px;resize:vertical}
+.wl textarea:focus{border-color:var(--phos)}
+.closedbox{border:1px solid var(--edge);background:var(--carbon);padding:clamp(20px,4vw,32px);max-width:560px}
+.closedbox .v{font-family:var(--fd);font-size:17px;color:var(--amber);letter-spacing:.06em;margin:0 0 10px}
+.xbtn{display:inline-block;font-family:var(--fd);font-size:11px;letter-spacing:.14em;
+  border:1px solid var(--phos-d);color:var(--phos);padding:12px 18px;margin-top:16px}
+.xbtn:hover{background:var(--phos);color:#04120B}
+.topbar nav a.xl{color:var(--phos);font-size:13px;letter-spacing:.10em;
+  border:1px solid var(--phos-d);padding:7px 13px;margin-left:6px}
+.topbar nav a.xl:hover{background:var(--phos);color:#04120B;border-color:var(--phos)}
+.ans{font-size:12.5px;color:#9FB0AA;margin-top:6px;font-style:italic}
+
+/* ---------- checker ---------- */
+.chk{border:1px solid var(--edge);background:var(--carbon);
+  padding:clamp(20px,4vw,32px);max-width:560px}
+.verdict{border:1px solid var(--edge);padding:18px;margin-top:20px;display:none}
+.verdict.on{display:block}
+.verdict .v{font-family:var(--fd);font-size:17px;letter-spacing:.06em;margin:0 0 6px}
+.verdict.ok{border-color:var(--phos-d)}.verdict.ok .v{color:var(--phos)}
+.verdict.no{border-color:var(--edge)}.verdict.no .v{color:var(--ash)}
+.verdict p{margin:0;font-size:13.5px;color:#9FB0AA}
+
+/* ---------- shell ---------- */
+.wrap{position:relative;z-index:2;max-width:1140px;margin:0 auto;padding-inline:var(--gut)}
+.narrow{max-width:66ch}
+section{padding-block:clamp(56px,9vw,104px);border-top:1px solid var(--edge)}
+section:first-of-type{border-top:0}
+
+.eyebrow{display:flex;align-items:baseline;gap:14px;margin:0 0 26px;
+  font-family:var(--fd);font-size:11px;letter-spacing:.20em;color:var(--phos);text-transform:uppercase}
+.eyebrow b{font-weight:400;color:var(--ash)}
+.eyebrow i{flex:1;height:1px;background:var(--edge);font-style:normal}
+
+h2{font-family:var(--fd);font-weight:700;font-size:clamp(24px,4.4vw,40px);
+  line-height:1.24;margin:0 0 20px;text-wrap:balance;letter-spacing:-.01em}
+h3{font-family:var(--fd);font-size:13px;letter-spacing:.10em;margin:0 0 8px;color:var(--bone)}
+p{margin:0 0 18px;color:#B9C7C1}
+.lede{font-size:clamp(17px,2.1vw,20px);color:var(--bone)}
+.dim{color:var(--ash)}
+.hl{color:var(--phos)}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(40px,7vw,76px) clamp(48px,8vw,88px)}
+.mark{font-family:var(--fd);font-weight:700;
+  font-size:clamp(38px,12.5vw,132px);line-height:.92;margin:0;
+  letter-spacing:-.02em;color:var(--bone);
+  text-shadow:2px 0 0 rgba(255,77,109,.5),-2px 0 0 rgba(53,240,160,.5)}
+.tag{font-family:var(--fd);font-size:clamp(11px,2.2vw,15px);letter-spacing:.34em;
+  color:var(--phos);margin:16px 0 0}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(24px,5vw,52px);
+  align-items:end;margin-top:clamp(28px,5vw,44px)}
+.portrait{width:100%;aspect-ratio:1;image-rendering:pixelated;
+  border:1px solid var(--edge);background:#000}
+.pcap{font-family:var(--fd);font-size:10px;letter-spacing:.14em;color:var(--ash);
+  margin-top:10px;display:flex;justify-content:space-between;gap:10px}
+.readout{margin:0;display:grid;gap:9px;font-size:14px}
+.readout div{display:flex;gap:12px;align-items:baseline}
+.readout dt{color:var(--ash);min-width:13ch;letter-spacing:.06em}
+.readout dd{margin:0;color:var(--bone);font-variant-numeric:tabular-nums}
+
+/* ---------- transmissions ---------- */
+.tx{border-left:2px solid var(--phos-d);padding:2px 0 2px 22px;margin:0 0 34px}
+.tx .id{font-family:var(--fd);font-size:10px;letter-spacing:.16em;color:var(--phos);
+  display:block;margin-bottom:9px}
+.tx p:last-child{margin-bottom:0}
+.known{display:grid;gap:0;margin:34px 0 0;border:1px solid var(--edge)}
+.known div{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:16px 18px;
+  border-top:1px solid var(--edge);align-items:start}
+.known div:first-child{border-top:0}
+.known span{font-family:var(--fd);font-size:11px;color:var(--phos);padding-top:3px}
+.known p{margin:0;font-size:15px}
+
+/* ---------- archive ---------- */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.cell{position:relative;aspect-ratio:1;background:#000;border:1px solid var(--edge);
+  cursor:crosshair;overflow:hidden;transition:border-color .12s}
+.cell:hover,.cell:focus-visible{border-color:#FFFFFF}
+.cell canvas{width:100%;height:100%;image-rendering:pixelated}
+.cell .meta{position:absolute;inset:auto 0 0 0;background:rgba(5,7,10,.92);
+  border-top:1px solid var(--phos-d);padding:5px 6px;
+  font-family:var(--fd);font-size:8px;line-height:1.5;letter-spacing:.04em;
+  color:var(--phos);opacity:0;transition:opacity .13s;pointer-events:none}
+.cell:hover .meta,.cell:focus-visible .meta{opacity:1}
+.cell .meta em{font-style:normal;color:var(--amber)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  margin-bottom:18px}
+button.act{font-family:var(--fd);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  background:transparent;color:var(--phos);border:1px solid var(--phos-d);
+  padding:11px 18px;cursor:pointer;transition:background .15s,color .15s}
+button.act:hover{background:var(--phos);color:#04120B}
+
+/* ---------- mint strip ---------- */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:18px;
+  border:1px solid var(--edge);background:var(--carbon);padding:20px clamp(16px,3vw,26px);
+  margin-top:clamp(30px,5vw,44px);align-items:center}
+.strip div b{display:block;font-family:var(--fd);font-size:9.5px;letter-spacing:.16em;
+  color:var(--ash);font-weight:400;margin-bottom:6px}
+.strip div span{font-size:18px;color:var(--bone);font-variant-numeric:tabular-nums}
+
+/* ---------- whitelist ---------- */
+.wl{border:1px solid var(--phos-d);background:linear-gradient(180deg,rgba(53,240,160,.05),transparent 60%);
+  padding:clamp(20px,4vw,34px);max-width:560px}
+.wl label{display:block;font-family:var(--fd);font-size:10px;letter-spacing:.14em;
+  color:var(--ash);margin:0 0 7px}
+.wl .field{margin-bottom:18px}
+.wl input{width:100%;background:#04080B;border:1px solid var(--edge);color:var(--bone);
+  font-family:var(--fm);font-size:15px;padding:12px 13px;outline:none}
+.wl input:focus{border-color:var(--phos)}
+.wl .msg{font-size:13.5px;margin:14px 0 0;min-height:1.4em}
+.wl .msg.ok{color:var(--phos)}.wl .msg.err{color:var(--alert)}
+.wl button{width:100%}
+.wl .done{font-family:var(--fd);font-size:13px;color:var(--phos);letter-spacing:.06em;margin:0 0 10px}
+
+/* ---------- lightbox ---------- */
+#lb{position:fixed;inset:0;z-index:96;background:rgba(3,5,7,.93);
+  display:flex;align-items:center;justify-content:center;padding:var(--gut)}
+#lb[hidden]{display:none}
+.lbox{width:min(700px,100%);max-height:88vh;background:var(--carbon);
+  border:1px solid var(--phos-d);display:grid;grid-template-columns:auto minmax(0,1fr);
+  align-items:stretch}
+.lbpic{background:#000;border-right:1px solid var(--edge)}
+.lbox canvas{width:100%;height:100%;display:block;image-rendering:pixelated;background:#000}
+.lbinfo{padding:16px 18px;display:flex;flex-direction:column;min-width:0}
+.lbinfo .no{font-family:var(--fd);font-size:16px;color:var(--bone);margin:0 0 3px;letter-spacing:.06em}
+.lbinfo .kind{font-family:var(--fd);font-size:9.5px;letter-spacing:.14em;color:var(--phos);margin:0 0 11px}
+.lbinfo .kind.rare{color:var(--amber)}
+.lbtr{display:grid;gap:1px;background:var(--edge);border:1px solid var(--edge)}
+.lbtr div{display:flex;justify-content:space-between;gap:10px;background:var(--carbon);padding:4px 10px;align-items:baseline}
+.lbtr dt{font-family:var(--fd);font-size:9px;letter-spacing:.12em;color:var(--ash)}
+.lbtr dd{margin:0;font-size:11.5px;color:var(--bone);text-align:right}
+.censor{display:inline-block;letter-spacing:.02em}
+.censor i{display:inline-block;font-style:normal;color:var(--phos);
+  animation:censor 1.25s steps(1,end) infinite}
+.censor i:nth-child(2){animation-delay:.17s}
+.censor i:nth-child(3){animation-delay:.41s}
+.censor i:nth-child(4){animation-delay:.63s}
+@keyframes censor{
+  0%  {color:#35F0A0;transform:translate(0,0);text-shadow:1px 0 rgba(255,77,109,.7),-1px 0 rgba(53,240,160,.7)}
+  14% {color:#FFFFFF;transform:translate(1px,-1px);text-shadow:-2px 0 rgba(255,77,109,.9),2px 0 rgba(53,240,160,.9)}
+  26% {color:#35F0A0;transform:translate(-1px,1px)}
+  38% {opacity:.25}
+  44% {opacity:1;color:#FFFFFF;transform:translate(2px,0)}
+  58% {color:#35F0A0;transform:translate(0,0);text-shadow:1px 0 rgba(255,77,109,.7),-1px 0 rgba(53,240,160,.7)}
+  100%{color:#35F0A0;transform:translate(0,0)}
+}
+.lbclose{position:absolute;top:var(--gut);right:var(--gut);font-family:var(--fd);
+  font-size:11px;letter-spacing:.14em;color:var(--ash);background:transparent;
+  border:1px solid var(--edge);padding:9px 13px;cursor:pointer}
+.lbclose:hover{color:var(--bone)}
+.lbnav{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+@media(max-width:700px){
+  .lbox{grid-template-columns:1fr;max-height:86vh;overflow:auto}
+  .lbpic{border-right:0;border-bottom:1px solid var(--edge);
+    width:100%;height:auto;aspect-ratio:1}
+  .lbinfo{height:auto;overflow:visible}}
+
+/* ---------- admin ---------- */
+.astats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;
+  background:var(--edge);border:1px solid var(--edge);margin-bottom:20px}
+.astats div{background:var(--void);padding:14px}
+.astats b{display:block;font-family:var(--fd);font-size:9.5px;letter-spacing:.14em;
+  color:var(--ash);font-weight:400;margin-bottom:5px}
+.astats span{font-size:20px;font-variant-numeric:tabular-nums}
+.atools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.arows{border:1px solid var(--edge);max-height:460px;overflow:auto}
+.arow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;
+  padding:11px 14px;border-bottom:1px solid var(--edge)}
+.arow:last-child{border-bottom:0}
+.arow .who{min-width:0}
+.arow .h{color:var(--bone);font-size:14px}
+.arow .a{color:var(--ash);font-size:12px;word-break:break-all}
+.arow .btns{display:flex;gap:6px;align-items:center}
+.pill{font-family:var(--fd);font-size:9px;letter-spacing:.1em;padding:4px 8px;
+  border:1px solid var(--edge);color:var(--ash)}
+.pill.ok{color:var(--phos);border-color:var(--phos-d)}
+.pill.no{color:var(--alert);border-color:rgba(255,77,109,.4)}
+.mini{font-family:var(--fd);font-size:9px;letter-spacing:.1em;background:transparent;
+  border:1px solid var(--edge);color:var(--ash);padding:6px 9px;cursor:pointer}
+.mini:hover{color:var(--bone);border-color:var(--phos-d)}
+
+/* ---------- anomalies (compact) ---------- */
+.anoms{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:1px;
+  background:var(--edge);border:1px solid var(--edge)}
+.anom{display:grid;grid-template-columns:54px 1fr;gap:13px;align-items:center;
+  padding:12px 14px;background:var(--void)}
+.anom canvas{width:54px;height:54px;image-rendering:pixelated;background:#000}
+.anom b{font-family:var(--fd);font-size:11px;color:var(--amber);font-weight:400;
+  letter-spacing:.08em;display:block}
+.anom i{font-style:normal;font-size:11px;color:var(--ash);letter-spacing:.06em}
+.anom span{display:block;font-size:12.5px;color:#93A49E;line-height:1.45;margin-top:3px}
+
+/* ---------- cursor ---------- */
+#cur{position:fixed;inset:0;z-index:97;pointer-events:none;display:none}
+body.cursoff #cur{display:block}
+body.cursoff,body.cursoff *{cursor:none!important}
+
+/* ---------- layers table ---------- */
+.layers{width:100%;border-collapse:collapse;font-size:14px}
+.layers th,.layers td{text-align:left;padding:13px 14px;border-top:1px solid var(--edge);
+  vertical-align:top}
+.layers th{font-family:var(--fd);font-size:10px;letter-spacing:.14em;color:var(--phos);
+  white-space:nowrap;width:1%}
+.layers td{color:#A8B8B2}
+.ways{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.way{display:flex;align-items:center;gap:7px;border:1px solid var(--edge);
+  padding:6px 10px 6px 7px;font-family:var(--fd);font-size:9.5px;letter-spacing:.08em;color:var(--ash)}
+.sw{width:13px;height:13px;flex:none}
+
+/* ---------- door ---------- */
+.door{border:1px solid var(--phos-d);background:
+  linear-gradient(180deg,rgba(53,240,160,.05),transparent 62%);padding:clamp(22px,4vw,36px)}
+.dstat{font-family:var(--fd);font-size:clamp(18px,3.6vw,30px);color:var(--phos);
+  letter-spacing:.06em;margin:0 0 6px}
+.drow{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:20px;margin-top:26px}
+.drow b{display:block;font-family:var(--fd);font-size:10px;letter-spacing:.14em;
+  color:var(--ash);font-weight:400;margin-bottom:5px}
+.drow span{font-size:19px;color:var(--bone);font-variant-numeric:tabular-nums}
+
+/* ---------- log ---------- */
+.log{border-top:1px solid var(--edge)}
+.log details{border-bottom:1px solid var(--edge)}
+.log summary{cursor:pointer;padding:17px 0;font-family:var(--fd);font-size:12px;
+  letter-spacing:.06em;color:var(--bone);list-style:none;display:flex;gap:13px}
+.log summary::-webkit-details-marker{display:none}
+.log summary::before{content:"?";color:var(--phos);flex:none}
+.log details[open] summary::before{content:">"}
+.log .ans{padding:0 0 18px 26px;font-size:15px;color:#A8B8B2;max-width:62ch}
+.log .ans p{margin:0 0 12px}.log .ans p:last-child{margin:0}
+
+/* ---------- terminal ---------- */
+#term{position:fixed;left:0;right:0;bottom:0;z-index:95;
+  background:rgba(4,6,9,.97);border-top:1px solid var(--phos-d);
+  padding:14px var(--gut) calc(14px + env(safe-area-inset-bottom,0px));
+  font-size:14px;max-height:52vh;overflow:auto}
+#termout{margin:0 0 9px;white-space:pre-wrap;color:var(--phos);font-size:13.5px;line-height:1.55}
+#termline{display:flex;gap:9px;align-items:center}
+#termline span{color:var(--phos)}
+#termin{flex:1;background:transparent;border:0;color:var(--bone);
+  font-family:var(--fm);font-size:14px;outline:none}
+.hint{position:fixed;right:var(--gut);bottom:16px;z-index:80;
+  font-family:var(--fd);font-size:10.5px;letter-spacing:.14em;color:var(--phos);
+  border:1px solid var(--phos-d);padding:11px 14px;background:rgba(5,7,10,.92);
+  cursor:pointer;box-shadow:0 0 0 1px rgba(53,240,160,.08),0 0 18px rgba(53,240,160,.13);
+  transition:background .15s,color .15s}
+.hint:hover,.hint:focus-visible{background:var(--phos);color:#04120B;border-color:var(--phos)}
+.hint u{text-decoration:none;animation:blip 1.05s steps(1,end) infinite}
+@keyframes blip{0%,55%{opacity:1}56%,100%{opacity:0}}
+
+/* ---------- boot ---------- */
+#boot{position:fixed;inset:0;z-index:99;background:var(--void);
+  display:flex;align-items:center;justify-content:center;padding:var(--gut)}
+#boot{flex-direction:column;background:rgba(5,7,10,.94)}
+#boot pre{font-family:var(--fm);font-size:clamp(10px,2.2vw,13.5px);color:var(--phos);
+  margin:0;line-height:1.8;white-space:pre;min-height:min(58vh,430px)}
+.bootgrid{display:grid;grid-template-columns:auto auto;gap:clamp(18px,5vw,54px);
+  align-items:center;justify-content:center}
+.bootside{text-align:center}
+#bootav{width:clamp(96px,22vw,192px);height:clamp(96px,22vw,192px);
+  image-rendering:pixelated;background:#000;border:1px solid var(--phos-d)}
+.bootcap{font-family:var(--fd);font-size:8.5px;letter-spacing:.16em;color:var(--ash);
+  margin:10px 0 0}
+#bootmark{text-align:center;margin-top:26px}
+#bootmark .bm{font-family:var(--fd);font-weight:700;color:var(--bone);margin:0;
+  font-size:clamp(28px,8vw,64px);letter-spacing:-.01em;
+  text-shadow:3px 0 0 rgba(255,77,109,.75),-3px 0 0 rgba(53,240,160,.75);
+  animation:bglitch .5s steps(2,end) 3}
+#bootmark .bs{font-family:var(--fd);font-size:clamp(8px,2vw,11px);letter-spacing:.3em;
+  color:var(--phos);margin:12px 0 0}
+@keyframes bglitch{0%{transform:translateX(0)}25%{transform:translateX(-4px) skewX(-6deg)}
+  50%{transform:translateX(4px)}75%{transform:translateX(-2px) skewX(3deg)}100%{transform:translateX(0)}}
+.bootbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  display:flex;gap:10px;justify-content:center}
+.bootbar button{font-family:var(--fd);font-size:9.5px;letter-spacing:.14em;
+  background:transparent;border:1px solid var(--edge);color:var(--ash);
+  padding:9px 13px;cursor:pointer}
+.bootbar button:hover{color:var(--phos);border-color:var(--phos-d)}
+#boot.flash{background:rgba(20,48,34,.97)}
+#boot.gone{opacity:0;pointer-events:none;transition:opacity .55s}
+@media(max-width:700px){.bootgrid{grid-template-columns:1fr;gap:20px}
+  #boot pre{min-height:0;font-size:10px}
+  .bootside{order:-1}}
+
+footer{border-top:1px solid var(--edge);padding-block:38px 56px;
+  font-size:13px;color:var(--ash)}
+.fgrid{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:baseline}
+
+@media(max-width:980px){
+  .herogrid{grid-template-columns:minmax(0,1fr) 210px}
+}
+@media(max-width:720px){
+  .herogrid{grid-template-columns:1fr;align-items:start}
+  .portrait{max-width:200px}
+  .agrid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .arow{grid-template-columns:1fr;gap:9px}
+  .arow .btns{justify-content:flex-start}
+  .lbox{max-height:84vh}
+  .hint{right:auto;left:var(--gut)}
+}
+@media(max-width:430px){
+  .agrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .readout dt{min-width:11ch}
+  .astats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .atools{flex-direction:column}
+  .atools .act{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  #crt::after{animation:none;display:none}
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+
+<canvas id="rain" aria-hidden="true"></canvas>
+<canvas id="cur" aria-hidden="true"></canvas>
+<div id="crt" aria-hidden="true"></div>
+
+<div id="boot" aria-hidden="true">
+  <div class="bootgrid">
+    <pre id="boottxt"></pre>
+    <div class="bootside">
+      <canvas id="bootav" width="192" height="192"></canvas>
+      <p class="bootcap" id="bootcap">AWAITING DECODE</p>
+    </div>
+  </div>
+  <div id="bootmark" hidden>
+    <p class="bm">UNKNOWNS</p>
+    <p class="bs">YOU ARE IN HERE SOMEWHERE</p>
+  </div>
+  <div class="bootbar">
+    <button type="button" id="bootskip">SKIP ▸</button>
+  </div>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#/">UNKNOWNS</a>
+  <nav>
+    <a href="#/" data-jump="signal">RESIDUE</a>
+    <a href="#/" data-jump="archive">ARCHIVE</a>
+    <a href="#/apply" data-r="apply">APPLY</a>
+    <a href="#/checker" data-r="checker">CHECKER</a>
+    <a class="xl" href="https://x.com/unknownszec" target="_blank" rel="noopener">X ↗</a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+<div class="view" id="v-home">
+
+  <header class="hero">
+    <h1 class="mark">UNKNOWNS</h1>
+    <p class="tag">YOU ARE IN HERE SOMEWHERE</p>
+
+    <div class="herogrid">
+      <div class="narrow">
+        <p class="lede">A shielded transaction hides your name, your amount, and who
+        you paid. It can't hide that something happened, or roughly how big it was.
+        That part leaks. It leaks on every private system ever built.</p>
+        <p>Someone pointed a model at the leak. It found no names, no amounts, no
+        addresses. Then it handed back 1,111 faces and won't say what it was working
+        from.</p>
+        <dl class="readout">
+          <div><dt>RECONSTRUCTED</dt><dd id="ctr">0</dd></div>
+          <div><dt>NAMES FOUND</dt><dd class="hl">0</dd></div>
+          <div><dt>SOURCE</dt><dd class="dim">████████████</dd></div>
+          <div><dt>NETWORK</dt><dd>Zcash · shielded</dd></div>
+        </dl>
+      </div>
+      <div>
+        <canvas class="portrait" id="hero-av" width="256" height="256" aria-label="A face rebuilt from residue"></canvas>
+        <div class="pcap" style="justify-content:center"><span id="hero-way">—</span></div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div><b>SUPPLY</b><span>1,111</span></div>
+      <div><b>PRICE</b><span>TBA</span></div>
+      <div><b>CHAIN</b><span>Zcash</span></div>
+      <div><b>MINT DATE</b><span>TBA</span></div>
+    </div>
+  </header>
+
+  <section id="signal">
+    <p class="eyebrow"><b>01</b> THE RESIDUE <i></i></p>
+    <div class="narrow">
+      <h2>Nobody knows who these are.</h2>
+
+      <div class="tx">
+        <span class="id">FRAGMENT 0001</span>
+        <p>Privacy held. That part isn't in question. Nothing about who you are came
+        out of the pool, and nothing will.</p>
+      </div>
+      <div class="tx">
+        <span class="id">FRAGMENT 0004</span>
+        <p>What came out was smaller than that. When you moved. How often. How much
+        room it took up. Call it residue. Every system has it and nobody thinks about
+        it.</p>
+      </div>
+      <div class="tx">
+        <span class="id">FRAGMENT 0009</span>
+        <p>The model was supposed to find people. It found nobody. Then it produced
+        these, and they match no one alive.</p>
+      </div>
+
+      <h3 style="margin-top:38px">Three things are known.</h3>
+      <div class="known">
+        <div><span>I</span><p>Each face was made once. Never again.</p></div>
+        <div><span>II</span><p>No two are the same.</p></div>
+        <div><span>III</span><p>Some are recognisable. Nobody has claimed them.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive">
+    <p class="eyebrow"><b>02</b> THE ARCHIVE <i></i></p>
+    <div class="bar">
+      <div class="narrow" style="flex:1 1 320px">
+        <h2 style="margin-bottom:10px">Every face is rebuilt in front of you.</h2>
+        <p class="dim" style="margin:0;font-size:14.5px">None of these are stored anywhere.
+        Each one has a seed, and the seed rebuilds it in your browser. Some came out
+        wrong. <span class="hl">They're mixed in here.</span> Hover to see what you
+        caught.</p>
+      </div>
+      <button class="act" id="reroll" type="button">Rebuild</button>
+    </div>
+    <div class="agrid" id="grid"></div>
+  </section>
+
+  <section id="log">
+    <p class="eyebrow"><b>04</b> QUESTIONS <i></i></p>
+    <div class="log">
+      <details><summary>Is my Zcash actually leaking?</summary><div class="ans">
+        <p>Not your identity. Shielded transactions hide sender, receiver and amount,
+        and that holds. What no chain can hide is that a transaction happened at all,
+        and roughly when. That's true of every private system, not a flaw in this one.
+        UNKNOWNS is built on that gap, not on a break.</p></div></details>
+      <details><summary>So whose face is it?</summary><div class="ans">
+        <p>No one's, as far as anyone can prove. None of them map back to a person
+        and none ever will. The uncomfortable part isn't that one of them might be
+        you. It's that nobody can show you which one isn't.</p></div></details>
+      <details><summary>Why do they all have the same body?</summary><div class="ans">
+        <p>That shape is the subject. It's what a system draws when it has no idea who
+        you are. Giving each one a different body would kill the whole idea.</p></div></details>
+      <details><summary>What's PLAINTEXT?</summary><div class="ans">
+        <p>A few came back with a readable face. Everything else is masked, scanned,
+        or falling apart. In a set about hiding, the rare outcome is being seen.</p></div></details>
+      <details><summary>What do I actually get?</summary><div class="ans">
+        <p>One UNKNOWN, recorded on Zcash. One of 1,111, and there will never be
+        another like it. That's the whole offer. No revenue share, no roadmap
+        promises, no returns. If someone is offering you those, they're selling
+        something else.</p></div></details>
+      <details><summary>When is the mint?</summary><div class="ans">
+        <p>Not announced yet. Price and date are both TBA. When there's a date it goes
+        on this page before anywhere else, and the whitelist gets it first.</p></div></details>
+    </div>
+  </section>
+
+</div><!-- /v-home -->
+
+<div class="view routewrap" id="v-apply" hidden>
+  <p class="eyebrow"><b>/apply</b> WHITELIST <i></i></p>
+
+  <div id="wl-live">
+    <div class="narrow" style="margin-bottom:24px">
+      <h2 id="wl-head">Whitelist is open.</h2>
+      <p class="tally"><b id="wl-count" hidden></b><span id="wl-lbl">APPLICATIONS OPEN</span></p>
+      <p class="tallysub">Only 1,111 will ever exist.</p>
+      <p>No wallet connection and no signature. Finish the three steps, leave an
+      address we can send to, and answer the question. One entry per person.</p>
+    </div>
+
+    <div class="cdwrap" id="cdwrap" hidden>
+      <p class="cdlbl">APPLICATIONS CLOSE IN</p>
+      <div class="cd">
+        <div><b id="cd-d">00</b><i>DAYS</i></div>
+        <div><b id="cd-h">00</b><i>HRS</i></div>
+        <div><b id="cd-m">00</b><i>MIN</i></div>
+        <div><b id="cd-s">00</b><i>SEC</i></div>
+      </div>
+      <p class="cdnote">When the clock hits zero the list is sealed. No extensions.</p>
+    </div>
+
+    <div class="tasks">
+      <div class="task">
+        <input type="checkbox" id="t1"><label for="t1">Follow @unknownszec on X</label>
+        <a class="lk" href="https://x.com/unknownszec" target="_blank" rel="noopener">OPEN ↗</a>
+      </div>
+      <div class="task">
+        <input type="checkbox" id="t2"><label for="t2">Like and repost the pinned post</label>
+        <a class="lk" href="https://x.com/unknownszec" target="_blank" rel="noopener">OPEN ↗</a>
+      </div>
+      <div class="task">
+        <input type="checkbox" id="t3"><label for="t3">Comment on the pinned post</label>
+        <a class="lk" href="https://x.com/unknownszec" target="_blank" rel="noopener">OPEN ↗</a>
+      </div>
+    </div>
+
+    <div class="wl">
+      <form id="wlform" novalidate>
+        <div class="field">
+          <label for="wl-handle">X HANDLE</label>
+          <input id="wl-handle" name="handle" placeholder="@yourhandle" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="wl-addr">ZCASH ADDRESS <span id="wl-kind" style="color:var(--phos)"></span></label>
+          <input id="wl-addr" name="addr" placeholder="u1... / t1... / zs1..." autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="wl-why">DO YOU DESERVE TO OWN AN UNKNOWN?</label>
+          <textarea id="wl-why" placeholder="Make it good. We read these." maxlength="400"></textarea>
+        </div>
+        <button class="act" type="submit" id="wl-submit">Apply</button>
+        <p class="msg" id="wl-msg"></p>
+      </form>
+      <div id="wl-done" hidden>
+        <p class="done">YOU'RE ON THE LIST.</p>
+        <p class="dim" style="margin:0;font-size:13.5px">Applying twice won't help and
+        won't hurt. If the mint happens, we reach you at the handle below.</p>
+        <p class="dim" id="wl-echo" style="margin:12px 0 0;font-size:13px"></p>
+        <p style="margin:14px 0 0"><button class="act" type="button" id="wl-edit">Change my entry</button></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="wl-shut" hidden>
+    <div class="narrow" style="margin-bottom:24px">
+      <h2>The list is sealed.</h2>
+      <p class="tally"><b id="wl-count2" hidden></b><span id="wl-lbl2">APPLICATIONS CLOSED</span></p>
+      <p class="tallysub">Only 1,111 will ever exist.</p>
+    </div>
+    <div class="closedbox">
+      <p class="v">APPLICATIONS CLOSED</p>
+      <p style="margin:0;font-size:14px">Results and the mint date go out on X first.
+      If you applied, watch there. If you didn't, that's where the next door opens.</p>
+      <a class="xbtn" href="https://x.com/unknownszec" target="_blank" rel="noopener">FOLLOW @UNKNOWNSZEC ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="view routewrap" id="v-checker" hidden>
+  <p class="eyebrow"><b>/checker</b> STATUS <i></i></p>
+  <div class="narrow" style="margin-bottom:26px">
+    <h2>Check an address.</h2>
+    <p>Paste the Zcash address you applied with. The list only answers for an
+    address you already know, so nothing about anyone else comes back.</p>
+  </div>
+  <div class="chk">
+    <div class="field">
+      <label for="ck-addr">ZCASH ADDRESS</label>
+      <input id="ck-addr" placeholder="u1... / t1... / zs1..." autocomplete="off" spellcheck="false">
+    </div>
+    <button class="act" type="button" id="ck-go" style="width:100%">Check status</button>
+    <p class="msg" id="ck-msg"></p>
+    <div class="verdict" id="ck-out"><p class="v" id="ck-v"></p><p id="ck-d"></p></div>
+  </div>
+</div>
+
+<div class="view routewrap" id="v-control" hidden>
+  <p class="eyebrow"><b>/control</b> WHITELIST <i></i></p>
+  <div class="astats">
+    <div><b>TOTAL</b><span id="a-total">0</span></div>
+    <div><b>PENDING</b><span id="a-pend">0</span></div>
+    <div><b>APPROVED</b><span id="a-ok" class="hl">0</span></div>
+    <div><b>REJECTED</b><span id="a-no">0</span></div>
+  </div>
+  <div class="atools" style="border:1px solid var(--edge);padding:14px;margin-bottom:16px;align-items:center">
+    <span class="dim" style="font-family:var(--fd);font-size:10px;letter-spacing:.14em">WINDOW</span>
+    <span id="a-state" style="font-family:var(--fd);font-size:11px;color:var(--phos)">—</span>
+    <button class="act" type="button" id="a-start">Start 3-day window</button>
+    <button class="act" type="button" id="a-close">Close now</button>
+    <button class="act" type="button" id="a-reset">Reset to idle</button>
+  </div>
+  <div class="atools">
+    <button class="act" type="button" id="a-refresh">Refresh</button>
+    <button class="act" type="button" id="a-csv">Export approved (CSV)</button>
+    <button class="act" type="button" id="a-csvall">Export all (CSV)</button>
+  </div>
+  <div class="arows" id="a-rows"></div>
+  <p class="dim" style="font-size:13px;margin-top:14px" id="a-note"></p>
+</div>
+
+  <footer>
+    <div class="fgrid">
+      <span>UNKNOWNS — 1,111 reconstructions · Zcash<br><a href="https://x.com/unknownszec" target="_blank" rel="noopener">@unknownszec</a></span>
+      <span class="dim">They could not prove who you were.<br>They did not need to.</span>
+    </div>
+  </footer>
+</div>
+
+<div id="lb" hidden>
+  <button class="lbclose" type="button" id="lb-x">CLOSE ESC</button>
+  <div class="lbox" role="dialog" aria-modal="true" aria-label="Token detail">
+    <div class="lbpic"><canvas id="lb-cv" width="512" height="512"></canvas></div>
+    <div class="lbinfo">
+      <p class="no" id="lb-no">#0000</p>
+      <p class="kind" id="lb-kind">—</p>
+      <dl class="lbtr" id="lb-tr"></dl>
+      <div class="lbnav">
+        <button class="mini" type="button" id="lb-prev">◀ PREV</button>
+        <button class="mini" type="button" id="lb-next">NEXT ▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hint" id="hint" role="button" tabindex="0"><u>&gt;_</u> OPEN TERMINAL</div>
+<div id="term" hidden>
+  <pre id="termout">UNKNOWNS relay v0.9 — type: help</pre>
+  <div id="termline"><span>&gt;</span><input id="termin" autocomplete="off" spellcheck="false" aria-label="terminal input"></div>
+</div>
+
+<script>
+"use strict";
+/* ============ seeded rng ============ */
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);
+t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const RI=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const RC=(r,a)=>a[Math.floor(r()*a.length)];
+
+/* ============ colour ============ */
+const HX=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const MIX=(a,b,t)=>[a[0]+(b[0]-a[0])*t|0,a[1]+(b[1]-a[1])*t|0,a[2]+(b[2]-a[2])*t|0];
+const BLK=[0,0,0],WHT=[255,255,255];
+
+const WAYS={
+ VOIDGREEN:{t:["#04120B","#0A3020","#127A52","#31CE87","#A6FFD2"],a:"#FF4D6D",b:"#03100A",w:9},
+ NEONCYAN:{t:["#04121C","#0A3145","#10739A","#32CDEE","#BCF4FF"],a:"#FFB020",b:"#02101A",w:8},
+ ULTRAVIOLET:{t:["#0B0620","#1F0F46","#4522A2","#8A5BF5","#D8C5FF"],a:"#FFD166",b:"#090518",w:8},
+ AMBERCRT:{t:["#180D02","#3A2107","#90540D","#E49C1E","#FFDE9E"],a:"#2FE3FF",b:"#140A02",w:7},
+ INFRARED:{t:["#150309","#390A18","#8E1138","#E03A5B","#FFB0BE"],a:"#35D68C",b:"#110209",w:7},
+ ACID:{t:["#0E1802","#243509","#6A900F","#B4DD26","#ECFFA6"],a:"#FF3DA5",b:"#0B1302",w:6},
+ ICE:{t:["#040C18","#0D213D","#225189","#5AA5E6","#CDE9FF"],a:"#FF7A45",b:"#030A14",w:6},
+ EMBER:{t:["#180702","#3D1404","#993806","#E66D18","#FFC287"],a:"#4DD9FF",b:"#130502",w:6},
+ BLOOD:{t:["#120206","#33060E","#851020","#CE2334","#FF98A0"],a:"#38E0C0",b:"#0E0205",w:5},
+ MONOGHOST:{t:["#08080A","#1C1D22","#484B55","#989EAB","#FFFFFF"],a:"#00FF66",b:"#060607",w:5},
+ BONE:{t:["#14110C","#332C22","#7A6B52","#C4B08A","#FFF4DC"],a:"#FF5C39",b:"#100E09",w:4},
+ DEEPSEA:{t:["#031014","#08303A","#0E7A85","#2FD0D6","#B6FBFF"],a:"#FFC24D",b:"#020C10",w:4},
+ GOLD:{t:["#1A1202","#3E2C05","#96700C","#E8B31E","#FFF0A8"],a:"#FFFFFF",b:"#140E02",w:2},
+ PRISM:{t:["#0A0612","#221540","#5B2E9E","#C24DE8","#FFD9F5"],a:"#00FFD1",b:"#080511",w:2}};
+const WPOOL=[];for(const k in WAYS)for(let i=0;i<WAYS[k].w;i++)WPOOL.push(k);
+const TONES=k=>WAYS[k].t.map(HX), ACC=k=>HX(WAYS[k].a), BG=k=>HX(WAYS[k].b);
+
+/* ============ the skeleton ============ */
+const S=32,HCX=16,HCY=12,HRX=7.2,HRY=8,BCX=16,BCY=31.5,BRX=10.2,BRY=10.5,NECK=22;
+const HEAD=[],BODY=[],FIG=[];
+for(let y=0;y<S;y++){HEAD[y]=[];BODY[y]=[];FIG[y]=[];for(let x=0;x<S;x++){
+  const h=((x+.5-HCX)/HRX)**2+((y+.5-HCY)/HRY)**2<=1;
+  const b=y>=NECK&&((x+.5-BCX)/BRX)**2+((y+.5-BCY)/BRY)**2<=1;
+  HEAD[y][x]=h;BODY[y][x]=b;FIG[y][x]=h||b;}}
+const OUTL=[];
+for(let y=0;y<S;y++){OUTL[y]=[];for(let x=0;x<S;x++){let o=false;
+  if(FIG[y][x])for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;
+    if(nx<0||nx>=S||ny<0||ny>=S||!FIG[ny][nx]){o=true;break}}
+  OUTL[y][x]=o;}}
+
+/* ============ lighting ============ */
+let LX=-.46,LY=-.66,LZ=.60;{const n=Math.hypot(LX,LY,LZ);LX/=n;LY/=n;LZ/=n;}
+function lam(x,y,cx,cy,rx,ry){const dx=(x+.5-cx)/rx,dy=(y+.5-cy)/ry;
+  let d2=dx*dx+dy*dy;if(d2>1)d2=1;const nz=Math.sqrt(Math.max(0,1-d2));
+  return dx*LX+dy*LY+nz*LZ;}
+const BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+const THR=[-.22,.12,.46,.76];
+function tone(L,T,x,y){L+=(BAY[y&3][x&3]/15-.5)*.11;let i=0;
+  for(const t of THR)if(L>=t)i++;return T[i];}
+
+/* ============ surfaces ============ */
+const SURF=[["SMOOTH",(L)=>L,9],["SCANLINE",(L,x,y)=>L-(y&1?.16:0),4],
+ ["STATIC",(L,x,y,r)=>L+(r()-.5)*.44,3],["WEAVE",(L,x,y)=>L+((x+y)%4===0?.14:-.07),3],
+ ["CIRCUIT",(L,x,y)=>L+(x%5===0||y%5===0?.30:-.06),2],
+ ["RAINFALL",(L,x)=>L+(x%3===0?.26:-.08),2],["GLASS",(L,x,y)=>L+(y>=8&&y<=10?.34:0),2]];
+const SPOOL=[];SURF.forEach(s=>{for(let i=0;i<s[2];i++)SPOOL.push(s)});
+
+function form(g,r,k,sf){
+  const T=TONES(k),A=ACC(k);
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+    if(HEAD[y][x]){let L=lam(x,y,HCX,HCY,HRX,HRY);const dy=(y+.5-HCY)/HRY;
+      if(dy>.45)L-=(dy-.45)*.85;g[y][x]=tone(sf(L,x,y,r),T,x,y);}
+    else if(BODY[y][x]){let L=lam(x,y,BCX,BCY,BRX,BRY);
+      const d=Math.abs(x+.5-HCX)/9;if(y<27)L-=Math.max(0,1-d)*(27-y)*.16;
+      g[y][x]=tone(sf(L,x,y,r),T,x,y);}}
+  const rim=MIX(T[3],A,.55);
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){if(!OUTL[y][x])continue;
+    const L=HEAD[y][x]?lam(x,y,HCX,HCY,HRX,HRY):lam(x,y,BCX,BCY,BRX,BRY);
+    if(L<-.04&&(x+.5-16)>0)g[y][x]=rim;}
+}
+
+/* ============ head-clipped paint ============ */
+const EY=11;
+function oh(g,x0,x1,y0,y1,c){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)
+  if(x>=0&&x<S&&y>=0&&y<S&&HEAD[y][x])g[y][x]=c;}
+function lens(g,x0,x1,y0,y1,d,gl,sp){oh(g,x0,x1,y0,y1,d);oh(g,x0+1,x1-1,y0+1,y1-1,gl);
+  oh(g,x0+1,x0+1,y0+1,y0+1,sp);}
+
+const OPTICS=[
+ ["SHADES",(g,r,T,A)=>{const d=T[0],gl=MIX(T[1],A,.35),sp=T[4];
+   lens(g,9,14,EY,EY+3,d,gl,sp);lens(g,17,22,EY,EY+3,d,gl,sp);oh(g,15,16,EY+1,EY+1,d);},4],
+ ["VISOR",(g,r,T,A)=>{oh(g,8,23,EY-1,EY+3,T[0]);oh(g,9,22,EY,EY+2,MIX(T[0],A,.25));
+   oh(g,10,13,EY+1,EY+1,A);oh(g,18,21,EY+1,EY+1,A);oh(g,9,22,EY,EY,MIX(T[0],T[4],.3));},4],
+ ["GOGGLES",(g,r,T,A)=>{oh(g,7,24,EY,EY+3,T[1]);
+   lens(g,9,13,EY,EY+3,T[0],MIX(T[1],A,.45),T[4]);lens(g,18,22,EY,EY+3,T[0],MIX(T[1],A,.45),T[4]);},3],
+ ["PAIR",(g,r,T,A)=>{oh(g,11,13,EY+1,EY+2,A);oh(g,18,20,EY+1,EY+2,A);
+   oh(g,11,13,EY+1,EY+1,MIX(A,WHT,.5));oh(g,18,20,EY+1,EY+1,MIX(A,WHT,.5));},3],
+ ["VR",(g,r,T,A)=>{oh(g,8,23,EY-2,EY+4,T[0]);
+   for(let i=0,y=EY-1;y<=EY+3;y++,i++)oh(g,9,22,y,y,MIX(T[0],A,.55-i*.11));
+   oh(g,9,11,EY-1,EY,T[4]);},2],
+ ["REDACTED",(g,r,T,A)=>{oh(g,7,24,EY,EY+3,BLK);oh(g,7,24,EY,EY,MIX(BLK,A,.3));},2],
+ ["SCANNER",(g,r,T,A)=>{oh(g,8,23,EY,EY+3,T[0]);oh(g,8,23,EY+1,EY+1,A);
+   oh(g,8,23,EY+2,EY+2,MIX(T[0],A,.3));},2],
+ ["CYCLOPS",(g,r,T,A)=>{lens(g,12,19,EY,EY+4,T[0],MIX(T[1],A,.5),T[4]);oh(g,15,16,EY+2,EY+2,WHT);},2],
+ ["BARCODE",(g,r,T,A)=>{oh(g,8,23,EY-1,EY+3,T[0]);
+   for(let x=8;x<24;x++)if(r()<.5)oh(g,x,x,EY,EY+2,r()<.35?A:T[2]);},2],
+ ["PRISM",(g,r,T,A)=>{const b=["#FF3B30","#FF9500","#FFD60A","#32D74B","#0A84FF","#BF5AF2"].map(HX);
+   oh(g,8,23,EY-1,EY+3,T[0]);for(let i=0,x=9;x<23;x++,i++)oh(g,x,x,EY,EY+2,b[i%6]);},1]];
+const OPOOL=[];OPTICS.forEach(o=>{for(let i=0;i<o[2];i++)OPOOL.push(o)});
+
+const FACE=[["NONE",()=>{},7],
+ ["MASK",(g,r,T)=>{oh(g,6,25,EY+5,20,T[1]);oh(g,6,25,EY+5,EY+5,MIX(T[1],T[3],.45));
+   for(let x=8;x<24;x+=3)oh(g,x,x,EY+7,EY+8,T[0]);},3],
+ ["RESPIRATOR",(g,r,T,A)=>{oh(g,8,23,EY+5,20,T[0]);oh(g,8,23,EY+5,EY+5,T[2]);
+   lens(g,9,12,EY+7,EY+9,T[0],MIX(T[1],A,.4),T[4]);lens(g,19,22,EY+7,EY+9,T[0],MIX(T[1],A,.4),T[4]);},2],
+ ["GRILL",(g,r,T,A)=>{oh(g,10,21,EY+6,EY+9,T[0]);
+   for(let y=EY+6;y<EY+10;y+=2)oh(g,11,20,y,y,MIX(T[0],A,.35));},2],
+ ["SCARF",(g,r,T)=>{oh(g,6,25,EY+7,20,T[2]);oh(g,6,25,EY+7,EY+7,T[3]);},1]];
+const FPOOL=[];FACE.forEach(f=>{for(let i=0;i<f[2];i++)FPOOL.push(f)});
+
+function hood(g,r,T){for(let y=0;y<S;y++)for(let x=0;x<S;x++){if(!HEAD[y][x])continue;
+  const dx=(x+.5-HCX)/HRX,dy=(y+.5-HCY)/HRY;
+  if(dx*dx+dy*dy>.52&&dy<.55)g[y][x]=((x+y)%7)?T[1]:T[0];}
+  oh(g,6,25,EY-3,EY-2,T[0]);}
+const HEADW=[["NONE",()=>{},6],["HOOD",hood,5],
+ ["CAP",(g,r,T)=>{oh(g,6,25,4,EY-2,T[2]);oh(g,6,25,EY-2,EY-2,T[0]);
+   oh(g,6,25,4,5,MIX(T[2],T[4],.35));},3],
+ ["HAIR",(g,r,T)=>{const c=MIX(T[0],T[1],.5);oh(g,6,25,4,8,c);
+   for(let x=7;x<25;x+=2)oh(g,x,x,9,9+RI(r,0,1),c);},3],
+ ["HEADPHONES",(g,r,T)=>{[[7,9],[22,24]].forEach(([a,b])=>{oh(g,a,b,EY-1,EY+5,T[0]);
+   oh(g,a,b,EY,EY+4,T[2]);});oh(g,10,21,4,5,T[0]);},2],
+ ["BAND",(g,r,T,A)=>{oh(g,6,25,7,8,A);oh(g,6,25,8,8,MIX(A,BLK,.45));},2],
+ ["CROWN",(g,r,T,A)=>{oh(g,6,25,6,7,T[0]);for(let x=8;x<24;x+=4)oh(g,x,x,4,6,A);},1]];
+const HPOOL=[];HEADW.forEach(h=>{for(let i=0;i<h[2];i++)HPOOL.push(h)});
+
+const put=(g,x,y,c)=>{if(x>=0&&x<S&&y>=0&&y<S)g[y][x]=c};
+const EMIT=[["NONE",()=>{},8],
+ ["HALO",(g,r,T,A,bg)=>{for(let x=9;x<24;x++)put(g,x,2,(x>=12&&x<=20)?A:MIX(A,bg,.5));
+   put(g,8,3,MIX(A,bg,.6));put(g,24,3,MIX(A,bg,.6));},2],
+ ["ANTENNA",(g,r,T,A,bg)=>{for(let y=0;y<5;y++)put(g,16,y,T[2]);
+   put(g,16,0,A);put(g,15,0,MIX(A,bg,.4));put(g,17,0,MIX(A,bg,.4));},2],
+ ["CABLE",(g,r,T,A)=>{[[24,12],[26,13],[27,15],[28,18],[28,21],[27,24]].forEach(([x,y])=>{
+   put(g,x,y,T[1]);put(g,x,y+1,T[0]);});put(g,24,12,A);},2],
+ ["SMOKE",(g,r,T,A,bg)=>{let x=22,y=20;put(g,x,y,A);
+   for(let i=0;i<7;i++){y--;x+=RC(r,[-1,0,0,1]);
+     if(x>=0&&x<S&&y>=0&&y<S&&!FIG[y][x])g[y][x]=MIX(T[3],bg,.3+i*.09);}},1],
+ ["SPARK",(g,r,T,A,bg)=>{const n=RI(r,4,8);for(let i=0;i<n;i++){
+   const x=RI(r,0,S-1),y=RI(r,0,S-1);if(!FIG[y][x])g[y][x]=MIX(A,bg,.1+r()*.5);}},1]];
+const EPOOL=[];EMIT.forEach(e=>{for(let i=0;i<e[2];i++)EPOOL.push(e)});
+
+const FIELDS=["PLAIN","PLAIN","PLAIN","PLAIN","PLAIN","GRID","GRID","GRID",
+ "SCANLINE","SCANLINE","SCANLINE","RAINFALL","RAINFALL","RAINFALL","APERTURE","APERTURE"];
+
+function backdrop(g,r,k,kind){
+  const bg=BG(k),T=TONES(k),A=ACC(k);
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+    const d=Math.hypot(x-16,y-13)/22;
+    g[y][x]=MIX(MIX(bg,T[1],.42),bg,Math.min(1,d*1.25));}
+  if(kind==="GRID"){for(let y=2;y<S;y+=5)for(let x=2;x<S;x+=5)
+    if(!FIG[y][x])g[y][x]=MIX(g[y][x],T[2],.38);}
+  else if(kind==="SCANLINE"){for(let y=0;y<S;y+=3)for(let x=0;x<S;x++)
+    if(!FIG[y][x])g[y][x]=MIX(g[y][x],BLK,.4);}
+  else if(kind==="RAINFALL"){for(let i=0;i<8;i++){const x=RI(r,0,S-1);
+    const top=RI(r,-6,23),ln=RI(r,5,14);
+    for(let j=0;j<ln;j++){const y=top+j;
+      if(y>=0&&y<S&&!FIG[y][x])g[y][x]=MIX(g[y][x],T[3],.12+.5*(j/ln)**2);}}}
+  else if(kind==="APERTURE"){for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+    if(FIG[y][x])continue;const d=Math.hypot(x-16,y-12);
+    if(d>12&&d<13.4)g[y][x]=MIX(g[y][x],A,.3);}}
+  return bg;
+}
+
+function dissolve(g,r,st,bg){
+  if(!st)return;const reach=[0,5,9,13][st],rows=[0,.38,.58,.76][st];
+  for(let y=0;y<S;y++){let lo=-1,hi=-1;
+    for(let x=0;x<S;x++)if(FIG[y][x]){if(lo<0)lo=x;hi=x;}
+    if(lo<0)continue;
+    for(const[side,edge]of[[-1,lo],[1,hi]]){
+      if(r()>rows)continue;
+      const src=g[y][edge];let d=1;const budget=RI(r,2,reach);
+      while(d<=budget){const seg=RI(r,1,3);
+        for(let k2=0;k2<seg;k2++){if(d+k2>budget)break;
+          const x=edge+side*(d+k2);
+          if(x>=0&&x<S&&!FIG[y][x])g[y][x]=MIX(src,bg,Math.min(.92,.18+((d+k2)/reach)*.85));}
+        d+=seg+RI(r,1,3);}}}
+}
+
+/* ============ token ============ */
+function token(seed){
+  const r=rng(seed|0);
+  const k=RC(r,WPOOL),T=TONES(k),A=ACC(k);
+  const fld=RC(r,FIELDS);
+  const g=[];for(let y=0;y<S;y++){g[y]=[];for(let x=0;x<S;x++)g[y][x]=BLK;}
+  const bg=backdrop(g,r,k,fld);
+  const sf=RC(r,SPOOL);form(g,r,k,sf[1]);
+  const hw=RC(r,HPOOL);hw[1](g,r,T,A);
+  const op=RC(r,OPOOL);op[1](g,r,T,A);
+  const fw=RC(r,FPOOL);fw[1](g,r,T,A);
+  const em=RC(r,EPOOL);em[1](g,r,T,A,bg);
+  const st=RC(r,[0,1,1,2,2,2,3,3]);dissolve(g,r,st,bg);
+  return{g,tr:{COLORWAY:k,SURFACE:sf[0],OPTICS:op[0],FACEWEAR:fw[0],
+    HEADWEAR:hw[0],EMITTER:em[0],FIELD:fld,DISSOLVE:["NONE","TRACE","DRIFT","SCATTER"][st]}};
+}
+
+/* ---- rare tiers ---- */
+function bloom(g,key,pass,amt){for(let p=0;p<pass;p++){
+  const src=g.map(r2=>r2.slice());
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){if(FIG[y][x])continue;let hit=false;
+    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;
+      if(nx>=0&&nx<S&&ny>=0&&ny<S&&src[ny][nx]===key)hit=true;}
+    if(hit)g[y][x]=MIX(src[y][x],key,amt);}}}
+const OP=n=>OPTICS.find(o=>o[0]===n)[1];
+/* what each anomaly actually draws, so the panel can state it honestly */
+const RARE_TR={
+ NULL:      {COLORWAY:"VOIDGREEN",SURFACE:"VOID",  OPTICS:"NONE",     FACEWEAR:"NONE",HEADWEAR:"NONE",EMITTER:"NONE",DISSOLVE:"NONE"},
+ PLAINTEXT: {COLORWAY:"BONE",     SURFACE:"SMOOTH",OPTICS:"PLAINTEXT",FACEWEAR:"NONE",HEADWEAR:"HOOD",EMITTER:"NONE",DISSOLVE:"TRACE"},
+ SOVEREIGN: {COLORWAY:"GOLD",     SURFACE:"SMOOTH",OPTICS:"PAIR",     FACEWEAR:"NONE",HEADWEAR:"NONE",EMITTER:"HALO",DISSOLVE:"NONE"},
+ SPECTRUM:  {COLORWAY:"PRISM",    SURFACE:"SMOOTH",OPTICS:"PRISM",    FACEWEAR:"NONE",HEADWEAR:"NONE",EMITTER:"NONE",DISSOLVE:"SPECTRAL"},
+ BEACON:    {COLORWAY:"NEONCYAN", SURFACE:"SMOOTH",OPTICS:"NONE",     FACEWEAR:"NONE",HEADWEAR:"HOOD",EMITTER:"HALO",DISSOLVE:"NONE"},
+ CORRUPTED: {COLORWAY:"MONOGHOST",SURFACE:"SMOOTH",OPTICS:"VISOR",    FACEWEAR:"NONE",HEADWEAR:"HOOD",EMITTER:"NONE",DISSOLVE:"TEAR"}};
+
+function rare(tier,seed){
+  const r=rng(seed|0);
+  const g=[];for(let y=0;y<S;y++){g[y]=[];for(let x=0;x<S;x++)g[y][x]=BLK;}
+  if(tier==="NULL"){
+    const T=TONES("VOIDGREEN"),A=ACC("VOIDGREEN"),b=BG("VOIDGREEN");
+    for(let y=0;y<S;y++)for(let x=0;x<S;x++){const d=Math.hypot(x-16,y-13)/20;
+      g[y][x]=MIX(MIX(b,T[2],.55),BLK,Math.min(1,d*1.15));}
+    for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(FIG[y][x])g[y][x]=BLK;
+    const rim=MIX(T[4],A,.3);
+    for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(OUTL[y][x])g[y][x]=rim;
+    bloom(g,rim,2,.34);return g;}
+  if(tier==="PLAINTEXT"){
+    const k="BONE",T=TONES(k),A=ACC(k);const bg=backdrop(g,r,k,"GRID");
+    form(g,r,k,L=>L);hood(g,r,T);
+    oh(g,11,12,EY+1,EY+2,WHT);oh(g,19,20,EY+1,EY+2,WHT);
+    oh(g,12,12,EY+2,EY+2,T[0]);oh(g,19,19,EY+2,EY+2,T[0]);
+    oh(g,10,12,EY-1,EY-1,T[1]);oh(g,19,21,EY-1,EY-1,T[1]);
+    oh(g,15,16,EY+4,EY+5,MIX(T[3],T[1],.5));
+    oh(g,13,18,EY+7,EY+7,T[0]);oh(g,14,17,EY+8,EY+8,MIX(T[0],T[3],.4));
+    dissolve(g,r,1,bg);return g;}
+  if(tier==="SOVEREIGN"){
+    const k="GOLD",T=TONES(k),A=ACC(k);const bg=backdrop(g,r,k,"APERTURE");
+    form(g,r,k,L=>L);OP("PAIR")(g,r,T,A);
+    for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(OUTL[y][x])g[y][x]=WHT;
+    EMIT[1][1](g,r,T,A,bg);bloom(g,WHT,1,.28);return g;}
+  if(tier==="SPECTRUM"){
+    const k="PRISM",T=TONES(k),A=ACC(k);const bg=backdrop(g,r,k,"PLAIN");
+    form(g,r,k,L=>L);OP("PRISM")(g,r,T,A);
+    const bars=["#FF3B30","#FF9500","#FFD60A","#32D74B","#0A84FF","#BF5AF2"].map(HX);
+    for(let y=0;y<S;y++){let lo=-1,hi=-1;
+      for(let x=0;x<S;x++)if(FIG[y][x]){if(lo<0)lo=x;hi=x;}
+      if(lo<0)continue;
+      for(const[side,edge]of[[-1,lo],[1,hi]])for(let d=1;d<7;d++){
+        const x=edge+side*d;
+        if(x>=0&&x<S&&!FIG[y][x]&&r()<.75-d*.09)g[y][x]=MIX(bars[(y+d)%6],bg,.12+d*.13);}}
+    return g;}
+  if(tier==="BEACON"){
+    const k="NEONCYAN",T=TONES(k),A=ACC(k);const bg=backdrop(g,r,k,"APERTURE");
+    form(g,r,k,L=>L);hood(g,r,T);
+    for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(HEAD[y][x]){
+      const d=Math.abs(x-16)+Math.abs(y-12);
+      if(d<7)g[y][x]=MIX(g[y][x],T[4],.85-d*.1);}
+    EMIT[1][1](g,r,T,A,bg);bloom(g,T[4],2,.4);
+    for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(OUTL[y][x])g[y][x]=MIX(T[4],WHT,.4);
+    return g;}
+  /* CORRUPTED */
+  const k="MONOGHOST",T=TONES(k),A=ACC(k);const bg=backdrop(g,r,k,"SCANLINE");
+  form(g,r,k,L=>L);hood(g,r,T);OP("VISOR")(g,r,T,A);dissolve(g,r,2,bg);
+  const out=g.map(row=>row.slice());
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++)
+    out[y][x]=[g[y][Math.max(0,x-1)][0],g[y][x][1],g[y][Math.min(S-1,x+1)][2]];
+  for(let y=4;y<S;y+=7){const sh=RC(r,[-2,2]),row=out[y].slice();
+    for(let x=0;x<S;x++){const nx=x+sh;out[y][x]=(nx>=0&&nx<S)?row[nx]:bg;}}
+  return out;
+}
+
+/* ============ paint ============ */
+const off=document.createElement("canvas");off.width=S;off.height=S;
+const octx=off.getContext("2d",{willReadFrequently:true});
+function paint(cv,g,prog){
+  const img=octx.createImageData(S,S),d=img.data;
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+    let c=g[y][x];const i=(y*S+x)*4;
+    if(prog!==undefined&&prog<1){
+      const n=((x*7+y*13)%17)/17;
+      if(n>prog){const v=Math.random()<.5?0:Math.random()*90|0;c=[0,v,v*.45|0];}
+    }
+    d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255;}
+  octx.putImageData(img,0,0);
+  const ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=false;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.drawImage(off,0,0,cv.width,cv.height);
+}
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function materialize(cv,g,ms){
+  if(RM){paint(cv,g);return}
+  const t0=performance.now();
+  (function step(now){const p=Math.min(1,(now-t0)/ms);paint(cv,g,p);
+    if(p<1)requestAnimationFrame(step);else paint(cv,g);})(t0);
+}
+
+/* ============ tiers ============ */
+const TIERS=[
+ ["NULL",22,"No figure resolved — only the shape of where one should be, and the light leaking around it."],
+ ["PLAINTEXT",11,"Reconstruction went too far and produced a readable human face."],
+ ["SOVEREIGN",11,"Gold leaf and a white rim. The archive logs no reason for the difference."],
+ ["SPECTRUM",11,"Carries colour the model was never given. The decoder will not say where from."],
+ ["BEACON",11,"The light source is inside the head. These are the only ones still emitting."],
+ ["CORRUPTED",33,"Channels torn apart in transit. Whatever it was, it did not arrive intact."]];
+const TNAMES=TIERS.map(t=>t[0]);
+
+/* ============ hero ============ */
+const heroCv=document.getElementById("hero-av");
+const heroWay=document.getElementById("hero-way");
+let heroSeed=Math.floor(Math.random()*1111)+1;
+function heroRoll(){
+  if(Math.random()<0.28){
+    const tier=TNAMES[Math.floor(Math.random()*TNAMES.length)];
+    heroWay.textContent=tier;
+    heroWay.style.color="#FFB020";
+    materialize(heroCv,rare(tier,heroSeed*97+13),900);
+  }else{
+    const t=token(heroSeed*2654435761);
+    heroWay.textContent=t.tr.COLORWAY;
+    heroWay.style.color="";
+    materialize(heroCv,t.g,900);
+  }
+  heroSeed=heroSeed%1111+1;
+}
+heroRoll();
+if(!RM)setInterval(heroRoll,5200);
+
+/* counter */
+(function(){const el=document.getElementById("ctr"),target=1111;
+ let n=0;const t0=performance.now();
+ (function s(now){const p=Math.min(1,(now-t0)/1600);
+  n=Math.round(target*(1-Math.pow(1-p,3)));
+  el.textContent=n.toLocaleString("en-US");
+  if(p<1)requestAnimationFrame(s);else el.textContent="1,111";})(t0);})();
+
+/* ============ archive grid ============ */
+const grid=document.getElementById("grid");
+const CELLS=[];
+
+function uniqueSeeds(n){
+  const pool=new Set();
+  while(pool.size<n)pool.add(Math.floor(Math.random()*1111)+1);
+  return[...pool];
+}
+function rareSlots(n){
+  /* exactly one of each tier, so no two anomalies can ever match */
+  const centre=Math.floor(n/2)+[-2,-1,0,1,2][Math.floor(Math.random()*5)];
+  const map={};map[centre]="NULL";                 /* the faceless one, mid-grid */
+  const used=new Set([centre]);
+  TNAMES.filter(t=>t!=="NULL").sort(()=>Math.random()-.5).forEach(t=>{
+    let i,guard=0;
+    do{i=Math.floor(Math.random()*n);guard++;}
+    while((used.has(i)||Math.abs(i-centre)<4)&&guard<400);
+    used.add(i);map[i]=t;
+  });
+  return map;
+}
+function fillGrid(n){
+  grid.innerHTML="";CELLS.length=0;
+  const seeds=uniqueSeeds(n);
+  const slots=rareSlots(n);
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<n;i++){
+    const seed=seeds[i];
+    const isRare=!!slots[i];
+    let g,label,rareTier=null,traits=null;
+    if(isRare){
+      rareTier=slots[i];
+      g=rare(rareTier,seed*97+13);
+      label="#████<br><em>"+rareTier+"</em><br>ANOMALY";
+    }else{
+      const t=token(seed*2654435761);g=t.g;traits=t.tr;
+      label="#████<br>"+t.tr.COLORWAY+"<br>"+t.tr.HEADWEAR+" / "+t.tr.OPTICS;
+    }
+    CELLS[i]={seed,g,rare:isRare,tier:rareTier,tr:traits};
+    const cell=document.createElement("div");cell.className="cell"+(isRare?" rare":"");
+    cell.tabIndex=0;cell.dataset.i=i;cell.setAttribute("role","button");
+    cell.setAttribute("aria-label","Open token");
+    const cv=document.createElement("canvas");cv.width=128;cv.height=128;
+    const meta=document.createElement("div");meta.className="meta";meta.innerHTML=label;
+    cell.append(cv,meta);frag.append(cell);
+    requestAnimationFrame(()=>materialize(cv,g,420+Math.random()*500));
+  }
+  grid.append(frag);
+}
+fillGrid(42);
+document.getElementById("reroll").addEventListener("click",()=>fillGrid(42));
+
+/* ============ rain ============ */
+(function(){
+  const cv=document.getElementById("rain"),ctx=cv.getContext("2d");
+  let cols=[],w=0,h=0,cw=14;
+  const G="01∷≡◇▚▞░▒█<>/\\|{}[]#*+=-_:;.$%&?!";
+  function size(){w=cv.width=innerWidth;h=cv.height=innerHeight;
+    const n=Math.ceil(w/cw);cols=[];
+    for(let i=0;i<n;i++)cols.push({y:Math.random()*-h,s:.45+Math.random()*1.5});}
+  size();addEventListener("resize",size);
+  if(RM){ctx.fillStyle="#0B1F16";for(let y=8;y<h;y+=28)for(let x=8;x<w;x+=28)ctx.fillRect(x,y,2,2);return}
+  (function tick(){
+    ctx.fillStyle="rgba(5,7,10,.10)";ctx.fillRect(0,0,w,h);
+    ctx.font="13px 'Share Tech Mono',monospace";
+    cols.forEach((c,i)=>{
+      ctx.fillStyle=Math.random()<.04?"#BFFFE0":"#127A52";
+      ctx.fillText(G[Math.floor(Math.random()*G.length)],i*cw,c.y);
+      c.y+=c.s*10;if(c.y>h+40){c.y=-20;c.s=.45+Math.random()*1.5}});
+    requestAnimationFrame(tick);})();
+})();
+
+/* ============ audio ============ */
+const SND=(function(){
+  let ctx=null,on=true;                      /* on by default */
+  /* browsers keep audio suspended until the visitor interacts, so resume
+     on the first real gesture instead of asking them to flip a switch */
+  function wake(){const a=ac();if(a&&a.state==="running")drop();}
+  function drop(){
+    removeEventListener("pointerdown",wake,true);
+    removeEventListener("keydown",wake,true);
+    removeEventListener("touchstart",wake,true);
+  }
+  addEventListener("pointerdown",wake,true);
+  addEventListener("keydown",wake,true);
+  addEventListener("touchstart",wake,true);
+  function ac(){
+    if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}
+    if(ctx.state==="suspended")ctx.resume().catch(()=>{});
+    return ctx;
+  }
+  function tone(freq,dur,vol,type,bp){
+    if(!on||RM)return;
+    const a=ac();if(!a||a.state!=="running")return;
+    const t=a.currentTime,o=a.createOscillator(),g=a.createGain();
+    o.type=type||"square";o.frequency.setValueAtTime(freq,t);
+    let node=o;
+    if(bp){const f=a.createBiquadFilter();f.type="bandpass";f.frequency.value=bp;f.Q.value=1.1;
+      o.connect(f);node=f;}
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+.002);
+    g.gain.exponentialRampToValueAtTime(.0005,t+dur);
+    node.connect(g);g.connect(a.destination);
+    o.start(t);o.stop(t+dur+.02);
+  }
+  return {
+    get on(){return on;},
+    set(v){on=!!v;if(on)ac();},
+    key(){tone(820+Math.random()*760,.035,.035,"square",1900);},
+    ret(){tone(300,.07,.05,"triangle");},
+    boom(){tone(90,.34,.10,"sine");tone(136,.22,.045,"sine");},
+    blip(){tone(1500,.05,.03,"square",2400);}
+  };
+})();
+
+/* ============ boot ============ */
+(function(){
+  const b=document.getElementById("boot"),t=document.getElementById("boottxt"),
+        av=document.getElementById("bootav"),cap=document.getElementById("bootcap"),
+        mark=document.getElementById("bootmark"),
+        kBtn=document.getElementById("bootskip");
+  let dead=false;
+  function done(){
+    if(dead)return;dead=true;
+    b.classList.add("gone");setTimeout(()=>b.remove(),600);
+  }
+  kBtn.addEventListener("click",done);
+  if(RM){done();return;}
+
+  /* static in the decode window until the reconstruction lands */
+  let noisy=true;
+  (function fuzz(){
+    if(!noisy)return;
+    const c=av.getContext("2d"),img=c.createImageData(32,32),d=img.data;
+    for(let i=0;i<32*32;i++){const v=Math.random()<.5?0:(Math.random()*70|0);
+      d[i*4]=0;d[i*4+1]=v;d[i*4+2]=v*.4|0;d[i*4+3]=255;}
+    const off2=document.createElement("canvas");off2.width=off2.height=32;
+    off2.getContext("2d").putImageData(img,0,0);
+    c.imageSmoothingEnabled=false;c.drawImage(off2,0,0,av.width,av.height);
+    setTimeout(fuzz,70);
+  })();
+
+  const lines=[
+   "<_ init ........................................ ok",
+   "<_ connect  shielded pool ...................... ok",
+   "<_ subscribe  memo stream ...................... ok",
+   "<_",
+   "<_ QUERY  recover sender    >>  [........]  null",
+   "<_ QUERY  recover amount    >>  [........]  null",
+   "<_ QUERY  recover address   >>  [........]  null",
+   "<_",
+   "<_ ###  PRIVACY HELD  ###",
+   "<_",
+   "<_ fallback :: residual metadata",
+   "<_   timing    [############]  captured",
+   "<_   volume    [############]  captured",
+   "<_   cadence   [############]  captured",
+   "<_",
+   "<_ reconstructing ......................... 1111",
+   "<_ names ......................................  0",
+   "<_",
+   "<_ !! origin of output unresolved",
+   "<_ !! no sender field present"];
+  const HOLD={8:520,9:180,15:260,16:420,19:700};
+  let li=0,ci=0,buf="";
+
+  function step(){
+    if(dead)return;
+    if(li>=lines.length){finish();return;}
+    const L=lines[li];
+    if(ci<=L.length){
+      t.textContent=buf+L.slice(0,ci)+"\u2588";
+      const ch=L[ci-1];
+      if(ch&&ch!==" "&&ci%2===0)SND.key();
+      ci++;
+      setTimeout(step,li===8?34:9);
+    }else{
+      buf+=L+"\n";
+      if(li===8){b.classList.add("flash");SND.boom();setTimeout(()=>b.classList.remove("flash"),130);}
+      else if(L!=="<_")SND.ret();
+      if(li===15)reveal();
+      li++;ci=0;
+      setTimeout(step,HOLD[li]||(L==="<_"?36:78));
+    }
+  }
+  function reveal(){
+    noisy=false;
+    /* the last one to arrive is the empty silhouette - the log says 0 names,
+       and the decode window shows exactly that */
+    const g=rare("NULL",1111);
+    cap.textContent="RECONSTRUCTION 1111";
+    materialize(av,g,1100);
+  }
+  function finish(){
+    t.textContent=buf;
+    mark.hidden=false;SND.boom();
+    setTimeout(done,2100);
+  }
+  setTimeout(step,260);
+  addEventListener("keydown",function once(e){
+    if(e.key==="Escape"||e.key===" "||e.key==="Enter")done();
+    removeEventListener("keydown",once);
+  });
+  setTimeout(done,20000);
+})();
+
+const SB=window.supabase.createClient("https://djbmtbnodnrfiuejznex.supabase.co","sb_publishable_8MZG4J7GEGIJkQKKo-ti4w_VJdE5uuI");
+async function rpc(fn,args){const{data,error}=await SB.rpc(fn,args||{});
+  if(error)throw error;return data;}
+
+/* ============ router ============ */
+const VIEWS={home:"v-home",apply:"v-apply",checker:"v-checker",control:"v-control"};
+let IS_ADMIN=false;
+function route(){
+  let h=(location.hash||"").replace(/^#\/?/,"").toLowerCase();
+  if(!VIEWS[h])h="home";
+  if(h==="control"&&!IS_ADMIN)h="home";
+  for(const k in VIEWS)document.getElementById(VIEWS[k]).hidden=(k!==h);
+  document.querySelectorAll(".topbar nav a").forEach(a=>
+    a.classList.toggle("on",a.dataset.r===h));
+  if(h!=="home")scrollTo({top:0,behavior:"instant"});
+  return h;
+}
+addEventListener("hashchange",route);
+document.querySelectorAll(".topbar nav a[data-jump]").forEach(a=>{
+  a.addEventListener("click",e=>{
+    e.preventDefault();
+    if(location.hash&&location.hash!=="#/")location.hash="#/";
+    requestAnimationFrame(()=>{
+      const el=document.getElementById(a.dataset.jump);
+      if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+});
+route();
+
+/* ============ lightbox ============ */
+(function(){
+  const lb=document.getElementById("lb"),cv=document.getElementById("lb-cv"),
+        no=document.getElementById("lb-no"),kind=document.getElementById("lb-kind"),
+        tr=document.getElementById("lb-tr"),
+        pic=document.querySelector(".lbpic"),info=document.querySelector(".lbinfo");
+  /* lock the art to a true square exactly as tall as the data column,
+     so the panel never shows a black band or an empty strip */
+  function fitSquare(){
+    if(lb.hidden)return;
+    if(!matchMedia("(min-width:701px)").matches){pic.style.width="";pic.style.height="";return;}
+    pic.style.width="1px";pic.style.height="1px";
+    const h=info.offsetHeight;
+    pic.style.width=h+"px";pic.style.height=h+"px";
+  }
+  addEventListener("resize",fitSquare);
+  let cur=-1,last=null;
+  function show(i){
+    const c=CELLS[i];if(!c)return;
+    cur=i;lb.hidden=false;
+    no.innerHTML='#<span class="censor"><i>█</i><i>█</i><i>█</i><i>█</i></span>';
+    kind.textContent=c.rare?c.tier:"STANDARD";
+    kind.className="kind"+(c.rare?" rare":"");
+    const t=c.rare?RARE_TR[c.tier]:c.tr;
+    const rows=[["CLASS",c.rare?c.tier:"STANDARD"],["COLORWAY",t.COLORWAY],
+      ["SURFACE",t.SURFACE],["OPTICS",t.OPTICS],["FACEWEAR",t.FACEWEAR],
+      ["HEADWEAR",t.HEADWEAR],["EMITTER",t.EMITTER],["DISSOLVE",t.DISSOLVE]];
+    tr.innerHTML=rows.map(([k,v])=>"<div><dt>"+k+"</dt><dd>"+v+"</dd></div>").join("");
+    fitSquare();
+    materialize(cv,c.g,520);
+  }
+  function close(){lb.hidden=true;if(last&&last.focus)last.focus();}
+  grid.addEventListener("click",e=>{
+    const cell=e.target.closest(".cell");if(!cell)return;
+    last=cell;show(+cell.dataset.i);});
+  grid.addEventListener("keydown",e=>{
+    if(e.key!=="Enter"&&e.key!==" ")return;
+    const cell=e.target.closest(".cell");if(!cell)return;
+    e.preventDefault();last=cell;show(+cell.dataset.i);});
+  document.getElementById("lb-x").addEventListener("click",close);
+  lb.addEventListener("click",e=>{if(e.target===lb)close();});
+  document.getElementById("lb-prev").addEventListener("click",()=>show((cur-1+CELLS.length)%CELLS.length));
+  document.getElementById("lb-next").addEventListener("click",()=>show((cur+1)%CELLS.length));
+  addEventListener("keydown",e=>{
+    if(lb.hidden)return;
+    if(e.key==="Escape")close();
+    if(e.key==="ArrowLeft")show((cur-1+CELLS.length)%CELLS.length);
+    if(e.key==="ArrowRight")show((cur+1)%CELLS.length);});
+})();
+
+/* ============ whitelist + checker + control ============ */
+const WL_WINDOW_MS=3*24*60*60*1000;
+(function(){
+  const $=id=>document.getElementById(id);
+  const form=$("wlform"),msg=$("wl-msg"),done=$("wl-done"),echo=$("wl-echo"),
+        hIn=$("wl-handle"),aIn=$("wl-addr"),why=$("wl-why"),kindEl=$("wl-kind"),
+        btn=$("wl-submit"),edit=$("wl-edit"),live=$("wl-live"),shut=$("wl-shut"),
+        head=$("wl-head"),cdw=$("cdwrap");
+  const ADDR=/^(u1|t1|t3|zs1)[a-z0-9]{20,}$/i, HANDLE=/^@?[A-Za-z0-9_]{1,15}$/;
+  const TASKS=["t1","t2","t3"].map($);
+  let cfg={state:"idle",startedAt:0,durationMs:WL_WINDOW_MS,count:0},tick=null;
+
+  function addrKind(a){const p=(a||"").toLowerCase();
+    if(p.startsWith("u1"))return "UNIFIED";
+    if(p.startsWith("zs1"))return "SAPLING";
+    if(p.startsWith("t1")||p.startsWith("t3"))return "TRANSPARENT";
+    return "";}
+  function addrKey(a){
+    if(!a)return null;a=String(a).trim().toLowerCase();
+    let h1=0x811c9dc5,h2=0x1000193;
+    for(let i=0;i<a.length;i++){
+      h1=(h1^a.charCodeAt(i))>>>0;h1=Math.imul(h1,16777619)>>>0;
+      h2=(h2+a.charCodeAt(i)*(i+7))>>>0;h2=Math.imul(h2,2246822519)>>>0;}
+    return "k"+h1.toString(36)+h2.toString(36);}
+  aIn&&aIn.addEventListener("input",()=>{
+    const v=aIn.value.trim();kindEl.textContent=ADDR.test(v)?("· "+addrKind(v)):"";});
+
+  function say(t,cls){msg.textContent=t;msg.className="msg"+(cls?" "+cls:"");}
+  function remember(d){try{localStorage.setItem("unk-wl",JSON.stringify(d));}catch(e){}}
+  function recall(){try{return JSON.parse(localStorage.getItem("unk-wl")||"null");}catch(e){return null;}}
+  function showDone(d){
+    form.hidden=true;done.hidden=false;
+    echo.textContent="@"+d.handle+"  ·  "+String(d.addr).slice(0,12)+"…"+
+      String(d.addr).slice(-6)+(d.kind?("  ·  "+d.kind):"");}
+  edit&&edit.addEventListener("click",()=>{done.hidden=true;form.hidden=false;say("");});
+
+  const endsAt=()=>(cfg.startedAt||0)+(cfg.durationMs||WL_WINDOW_MS);
+  const isOpen=()=>cfg.state==="open"&&Date.now()<endsAt();
+  const TALLY_MIN=50;
+  function paintTally(){
+    const n=cfg.count||0,show=n>=TALLY_MIN;
+    [["wl-count","wl-lbl","APPLICATIONS OPEN"],
+     ["wl-count2","wl-lbl2","APPLICATIONS CLOSED"]].forEach(([b,l,quiet])=>{
+      const B=$(b),L=$(l);if(!B||!L)return;
+      B.hidden=!show;B.textContent=show?n.toLocaleString("en-US"):"";
+      L.textContent=show?"APPLICATIONS RECEIVED":quiet;});}
+  function paintWindow(){
+    const open=isOpen(),idle=cfg.state==="idle";
+    live.hidden=!(open||idle);shut.hidden=(open||idle);cdw.hidden=!open;
+    head.textContent=idle?"Whitelist opens soon.":"Whitelist is open.";
+    btn.disabled=!open;
+    if(tick){clearInterval(tick);tick=null;}
+    if(open){
+      const draw=()=>{
+        const ms=endsAt()-Date.now();
+        if(ms<=0){clearInterval(tick);tick=null;refresh();return;}
+        const P=n=>String(n).padStart(2,"0");
+        $("cd-d").textContent=P(Math.floor(ms/864e5));
+        $("cd-h").textContent=P(Math.floor(ms/36e5)%24);
+        $("cd-m").textContent=P(Math.floor(ms/6e4)%60);
+        $("cd-s").textContent=P(Math.floor(ms/1e3)%60);};
+      draw();tick=setInterval(draw,1000);}}
+
+  async function refresh(){
+    try{cfg=Object.assign(cfg,await rpc("wl_state"));}catch(e){}
+    paintWindow();paintTally();}
+
+  form&&form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!isOpen())return say("Applications aren't open right now.","err");
+    const handle=hIn.value.trim().replace(/^@/,""),addr=aIn.value.trim(),
+          answer=why.value.trim();
+    if(!TASKS.every(t=>t.checked))return say("Tick all three steps first.","err");
+    if(!HANDLE.test(handle))return say("That handle doesn't look right.","err");
+    if(!ADDR.test(addr))return say("That isn't a Zcash address. It starts with u1, t1, t3 or zs1.","err");
+    if(answer.length<10)return say("Answer the question. Ten characters minimum.","err");
+    btn.disabled=true;say("Sending…");
+    try{
+      const r=await rpc("apply_whitelist",{p_key:addrKey(addr),p_handle:handle,
+        p_addr:addr,p_kind:addrKind(addr),p_answer:answer});
+      if(!r||!r.ok){
+        say(r&&r.error==="closed"?"Applications just closed.":"That didn't pass validation.","err");
+        return;}
+      const d={handle,addr,kind:addrKind(addr)};remember(d);showDone(d);refresh();
+    }catch(err){say("Didn't go through. Try once more.","err");}
+    finally{btn.disabled=false;}});
+
+  /* checker */
+  (function(){
+    const inp=$("ck-addr"),go=$("ck-go"),m=$("ck-msg"),out=$("ck-out"),
+          v=$("ck-v"),dd=$("ck-d");
+    async function check(){
+      const a=inp.value.trim();out.className="verdict";
+      if(!ADDR.test(a)){m.textContent="That isn't a Zcash address.";m.className="msg err";return;}
+      m.textContent="Checking…";m.className="msg";go.disabled=true;
+      try{
+        const ok=await rpc("is_approved",{p_key:addrKey(a)});
+        m.textContent="";
+        if(ok){out.className="verdict on ok";v.textContent="APPROVED";
+          dd.textContent="This address is on the list. Keep it — the mint will use it.";}
+        else{out.className="verdict on no";v.textContent="NOT ON THE LIST";
+          dd.textContent="Either this address hasn't been approved yet, or it never applied.";}
+      }catch(e){m.textContent="Couldn't reach the list right now.";m.className="msg err";}
+      finally{go.disabled=false;}}
+    go.addEventListener("click",check);
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check();}});
+  })();
+
+  /* control */
+  async function initAdmin(){
+    const rows=$("a-rows"),note=$("a-note"),st=$("a-state");
+    let data=[];
+    const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>
+      ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const setN=(id,v)=>$(id).textContent=v;
+
+    function paintState(){
+      st.textContent=cfg.state==="open"
+        ? (Date.now()<endsAt()?"OPEN · ends "+new Date(endsAt()).toLocaleString():"EXPIRED")
+        : String(cfg.state).toUpperCase();}
+    async function setWindow(state,started){
+      try{const r=await rpc("set_window",{p_state:state,p_started:started||0});
+        if(!r||!r.ok)throw 0;
+        await refresh();paintState();note.textContent="Window set to "+state+".";}
+      catch(e){note.textContent="Couldn't set the window.";}}
+    $("a-start").addEventListener("click",()=>{
+      if(confirm("Start the 3-day application window now?"))setWindow("open",Date.now());});
+    $("a-close").addEventListener("click",()=>{
+      if(confirm("Close applications immediately?"))setWindow("closed",cfg.startedAt);});
+    $("a-reset").addEventListener("click",()=>{
+      if(confirm("Reset to idle?"))setWindow("idle",0);});
+
+    async function load(){
+      note.textContent="Loading…";
+      try{
+        const{data:rowsData,error}=await SB.from("whitelist")
+          .select("addr_key,handle,addr,addr_kind,answer,status,created_at")
+          .order("created_at",{ascending:false}).limit(2000);
+        if(error)throw error;
+        data=rowsData||[];render();paintState();
+        note.textContent="Updated "+new Date().toLocaleTimeString();}
+      catch(e){note.textContent="Couldn't load the list.";}}
+
+    function render(){
+      setN("a-total",data.length);
+      setN("a-pend",data.filter(d=>d.status==="pending").length);
+      setN("a-ok",data.filter(d=>d.status==="approved").length);
+      setN("a-no",data.filter(d=>d.status==="rejected").length);
+      rows.innerHTML="";
+      if(!data.length){rows.innerHTML='<div class="arow"><span class="dim">No applications yet.</span></div>';return;}
+      data.forEach(d=>{
+        const el=document.createElement("div");el.className="arow";
+        const cls=d.status==="approved"?"ok":(d.status==="rejected"?"no":"");
+        el.innerHTML='<div class="who"><div class="h">@'+esc(d.handle)+
+          ' <span class="dim" style="font-size:11px">'+esc(d.addr_kind||"")+'</span></div>'+
+          '<div class="a">'+esc(d.addr)+'</div>'+
+          (d.answer?'<div class="ans">“'+esc(d.answer)+'”</div>':'')+'</div>'+
+          '<div class="btns"><span class="pill '+cls+'">'+String(d.status).toUpperCase()+'</span>'+
+          '<button class="mini" data-s="approved">OK</button>'+
+          '<button class="mini" data-s="rejected">NO</button></div>';
+        el.querySelectorAll("button").forEach(b=>b.addEventListener("click",async()=>{
+          b.disabled=true;
+          try{const r=await rpc("set_status",{p_key:d.addr_key,p_status:b.dataset.s});
+            if(!r||!r.ok)throw 0;d.status=b.dataset.s;render();}
+          catch(e){note.textContent="Write failed.";b.disabled=false;}}));
+        rows.append(el);});}
+
+    const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""').replace(/[\r\n]+/g," ")+'"';
+    function csv(only){
+      const set=only?data.filter(d=>d.status==="approved"):data;
+      if(!set.length){note.textContent="Nothing to export.";return;}
+      const body="handle,address,address_type,status,answer,applied_at\n"+
+        set.map(d=>[q(d.handle),q(d.addr),q(d.addr_kind),d.status,q(d.answer),
+          d.created_at].join(",")).join("\n");
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([body],{type:"text/csv"}));
+      a.download=(only?"unknowns-whitelist-approved":"unknowns-whitelist-all")+".csv";
+      document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+      note.textContent="Exported "+set.length+" rows.";}
+    $("a-refresh").addEventListener("click",load);
+    $("a-csv").addEventListener("click",()=>csv(true));
+    $("a-csvall").addEventListener("click",()=>csv(false));
+    load();}
+
+  /* sign-in gate for /control */
+  function gate(){
+    const v=$("v-control");
+    v.innerHTML='<p class="eyebrow"><b>/control</b> SIGN IN <i></i></p>'+
+      '<div class="chk"><div class="field"><label for="ad-mail">EMAIL</label>'+
+      '<input id="ad-mail" autocomplete="email" placeholder="you@example.com"></div>'+
+      '<button class="act" type="button" id="ad-go" style="width:100%">Send sign-in link</button>'+
+      '<p class="msg" id="ad-msg"></p></div>';
+    $("ad-go").addEventListener("click",async()=>{
+      const email=$("ad-mail").value.trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+        $("ad-msg").textContent="That isn't an email address.";
+        $("ad-msg").className="msg err";return;}
+      $("ad-msg").className="msg";$("ad-msg").textContent="Sending…";
+      const{error}=await SB.auth.signInWithOtp({email,
+        options:{emailRedirectTo:location.origin+"/#/control"}});
+      $("ad-msg").textContent=error?"Couldn't send the link.":"Link sent. Check your inbox.";
+      $("ad-msg").className="msg"+(error?" err":" ok");});}
+
+  (async function(){
+    await refresh();
+    const saved=recall();if(saved)showDone(saved);
+    setInterval(refresh,60000);
+    const{data:{session}}=await SB.auth.getSession();
+    if(!session){gate();return;}
+    let admin=false;
+    try{const{data:rowsData}=await SB.from("admins").select("email").limit(1);
+      admin=!!(rowsData&&rowsData.length);}catch(e){}
+    if(!admin){gate();return;}
+    IS_ADMIN=true;
+    document.querySelector(".topbar nav").insertAdjacentHTML("afterbegin",
+      '<a href="#/control" data-r="control">CONTROL</a>');
+    route();initAdmin();
+  })();
+})();
+
+/* ============ cursor ============ */
+(function(){
+  if(RM||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  const cv=document.getElementById("cur"),ctx=cv.getContext("2d");
+  document.body.classList.add("cursoff");
+  let w=0,h=0,dpr=Math.min(2,devicePixelRatio||1);
+  function size(){w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;
+    cv.style.width=w+"px";cv.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);}
+  size();addEventListener("resize",size);
+  let mx=-100,my=-100,hot=0,down=0;
+  const trail=[];
+  addEventListener("mousemove",e=>{
+    mx=e.clientX;my=e.clientY;
+    trail.push({x:mx,y:my,t:performance.now()});
+    if(trail.length>26)trail.shift();
+    const el=e.target instanceof Element?e.target:null;
+    hot=el&&el.closest("a,button,summary,.cell,#hint,input")?1:0;
+  },{passive:true});
+  addEventListener("mousedown",()=>down=1);
+  addEventListener("mouseup",()=>down=0);
+  addEventListener("mouseleave",()=>{mx=-200;my=-200});
+  (function draw(now){
+    ctx.clearRect(0,0,w,h);
+    for(let i=0;i<trail.length;i++){
+      const p=trail[i],age=(now-p.t)/460;
+      if(age>=1)continue;
+      const a=(1-age)*(i/trail.length)*.5;
+      ctx.fillStyle="rgba(53,240,160,"+a.toFixed(3)+")";
+      const s2=2+ (1-age)*2;
+      ctx.fillRect(p.x-s2/2,p.y-s2/2,s2,s2);
+    }
+    const arm=hot?12:8, gap=hot?5:3, th=2;
+    ctx.fillStyle=down?"#FFFFFF":(hot?"#FFB020":"#35F0A0");
+    ctx.fillRect(mx-arm,my-th/2,arm-gap,th);
+    ctx.fillRect(mx+gap,my-th/2,arm-gap,th);
+    ctx.fillRect(mx-th/2,my-arm,th,arm-gap);
+    ctx.fillRect(mx-th/2,my+gap,th,arm-gap);
+    if(hot){
+      ctx.strokeStyle="rgba(255,176,32,.55)";ctx.lineWidth=1;
+      const r2=15;
+      ctx.beginPath();
+      ctx.moveTo(mx-r2,my-r2+5);ctx.lineTo(mx-r2,my-r2);ctx.lineTo(mx-r2+5,my-r2);
+      ctx.moveTo(mx+r2-5,my-r2);ctx.lineTo(mx+r2,my-r2);ctx.lineTo(mx+r2,my-r2+5);
+      ctx.moveTo(mx+r2,my+r2-5);ctx.lineTo(mx+r2,my+r2);ctx.lineTo(mx+r2-5,my+r2);
+      ctx.moveTo(mx-r2+5,my+r2);ctx.lineTo(mx-r2,my+r2);ctx.lineTo(mx-r2,my+r2-5);
+      ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  })(performance.now());
+})();
+
+/* ============ terminal ============ */
+(function(){
+  const term=document.getElementById("term"),out=document.getElementById("termout"),
+        inp=document.getElementById("termin"),hint=document.getElementById("hint");
+  const say=s=>{out.textContent+="\n"+s;term.scrollTop=term.scrollHeight;};
+  function open(){term.hidden=false;hint.hidden=true;inp.focus();}
+  function close(){term.hidden=true;hint.hidden=false;}
+  hint.addEventListener("click",open);
+  hint.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")open();});
+  addEventListener("keydown",e=>{
+    if(e.key==="`"){e.preventDefault();term.hidden?open():close();}
+    if(e.key==="Escape"&&!term.hidden)close();});
+  const CMD={
+   help:()=>"COMMANDS\n  set      supply · archive · skeleton · seed\n"+
+            "  signal   residue · noise · who · whoami · decrypt\n"+
+            "  classes  null · plaintext · sovereign · spectrum · beacon · corrupted\n"+
+            "  admin    mint · apply · checker · zcash · x\n"+
+            "  shell    ls · look · 1112 · sudo · clear · exit",
+   ls:()=>"/            the residue, the archive\n/apply       whitelist application\n/checker     address status",
+
+   supply:()=>"total   1,111\n\nThe set is closed. Nothing else was produced.\nHow it splits is not published.",
+   archive:()=>"1,111 reconstructions. 0 names.\nSome did not resolve cleanly. The breakdown is not published.\nYou will only know one by looking at it.",
+   skeleton:()=>"Every one resolves to the same silhouette, pixel for pixel.\nIt is what a system draws when no identity is attached.\nThe model never varied it. It varied everything else.",
+   seed:()=>"Each token carries a seed. The seed rebuilds the image,\nthe same way, every time, forever. Nothing is stored.\nThe grid on this page is doing it right now.",
+
+   residue:()=>"Not your name. Not your balance. Not who you paid.\nJust the shape you make moving through a system\nthat is trying very hard not to look at you.",
+   noise:()=>"timing    ████████████  captured\nvolume    ████████████  captured\ncadence   ████████████  captured\nidentity  ░░░░░░░░░░░░  never",
+   who:()=>"Unknown — and not the way a secret is unknown.\nThe field where a sender would go is structurally absent.\nThere is nothing there to withhold.",
+   whoami:()=>"From here: a viewport, a time zone, a font list,\nand how fast you scrolled to this line.\nNone of it is your name. All of it is residue.\nNothing left this page. That was never the point.",
+   decrypt:()=>"decrypt: nothing here is encrypted.\nThe faces are unreadable, not sealed.\nThose are different problems and only one has a key.",
+
+   null:()=>"NULL\nDecoded to an empty silhouette. The frame is correct,\nthe occupant is not there. The only outcome that means\nprivacy worked completely.",
+   plaintext:()=>"PLAINTEXT\nCame back with a readable face while everything else\nis masked, scanned or falling apart.\nNobody has claimed them.",
+   sovereign:()=>"SOVEREIGN\nGold leaf, white rim. The log records the difference\nand not the reason for it.",
+   spectrum:()=>"SPECTRUM\nCarries colour the model was never given.\nAsked where it came from, the decoder returns nothing.",
+   beacon:()=>"BEACON\nLit from inside the head. The only ones still emitting.",
+   corrupted:()=>"CORRUPTED\nChannels torn apart in transit.\nWhatever they were, they did not arrive intact.",
+
+   mint:()=>"price    TBA\ndate     TBA\nchain    Zcash\nsupply   1,111\n\nThe date lands on this page before anywhere else.\nThe whitelist is told first.",
+   apply:()=>"Three steps, one address, one answer.\nOne entry per person. Open at /apply while the window runs.",
+   checker:()=>"Paste an address you already know.\nThe list answers for that address and nothing else —\nit cannot be read, listed or enumerated.",
+   zcash:()=>"Shielded by default: sender, receiver and amount stay sealed.\nUNKNOWNS is independent. No affiliation with the Electric Coin\nCompany, the Zcash Foundation, or anyone else.",
+   x:()=>"x.com/unknownszec",
+
+   look:()=>"Go back to the grid.\nSome of what you are looking at did not resolve cleanly.\nNothing marks them. That is the point.",
+   "1112":()=>"There is no 1112.\nThe count has not moved since it stopped.\nIf it moves, you will know before we do.",
+   sudo:()=>"There is no elevated mode.\nEverything this relay knows is already printed.",
+   clear:()=>{out.textContent="UNKNOWNS relay v0.9 — type: help";return null;},
+   exit:()=>{close();return null;}};
+  const ALIAS={anomalies:"archive",tiers:"archive",classes:"archive",
+    whitelist:"apply",wl:"apply",status:"checker",zec:"zcash",follow:"x",
+    twitter:"x",price:"mint",date:"mint",count:"supply",total:"supply",
+    "?":"help",man:"help",cls:"clear",quit:"exit",me:"whoami"};
+  inp.addEventListener("keydown",e=>{
+    if(e.key.length===1)SND.key();
+    if(e.key!=="Enter")return;
+    SND.ret();
+    const v=inp.value.trim().toLowerCase();inp.value="";
+    if(!v)return;
+    say("> "+v);
+    const fn=CMD[v]||CMD[ALIAS[v]];
+    if(!fn)say("unrecognised: "+v+"  (try: help)");
+    else{const res=fn();if(res)say(res);}
+  });
+})();
+</script>
+
+</body>
+</html>
