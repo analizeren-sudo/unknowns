@@ -109,7 +109,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--phos);outline-offse
   padding:13px 15px;border-bottom:1px solid var(--edge)}
 .task:last-child{border-bottom:0}
 .task input{width:17px;height:17px;accent-color:#35F0A0;flex:none;margin:0;cursor:pointer}
+.task input:disabled{cursor:not-allowed;opacity:.35}
 .task label{font-family:var(--fm);font-size:14px;color:#B9C7C1;letter-spacing:0;margin:0;cursor:pointer}
+.task.locked label{color:#6E8089;cursor:not-allowed}
+.task.locked .lk{border-color:var(--phos-d);color:var(--phos);
+  box-shadow:0 0 0 1px rgba(53,240,160,.10),0 0 13px rgba(53,240,160,.13)}
 .task .lk{font-family:var(--fd);font-size:9px;letter-spacing:.12em;color:var(--phos);
   border:1px solid var(--phos-d);padding:6px 9px;border-bottom:1px solid var(--phos-d);white-space:nowrap}
 .task .lk:hover{background:var(--phos);color:#04120B}
@@ -382,38 +386,75 @@ body.cursoff,body.cursoff *{cursor:none!important}
 @keyframes blip{0%,55%{opacity:1}56%,100%{opacity:0}}
 
 /* ---------- boot ---------- */
-#boot{position:fixed;inset:0;z-index:99;background:var(--void);
-  display:flex;align-items:center;justify-content:center;padding:var(--gut)}
-#boot{flex-direction:column;background:rgba(5,7,10,.94)}
-#boot pre{font-family:var(--fm);font-size:clamp(10px,2.2vw,13.5px);color:var(--phos);
-  margin:0;line-height:1.8;white-space:pre;min-height:min(58vh,430px)}
-.bootgrid{display:grid;grid-template-columns:auto auto;gap:clamp(18px,5vw,54px);
-  align-items:center;justify-content:center}
-.bootside{text-align:center}
-#bootav{width:clamp(96px,22vw,192px);height:clamp(96px,22vw,192px);
-  image-rendering:pixelated;background:#000;border:1px solid var(--phos-d)}
-.bootcap{font-family:var(--fd);font-size:8.5px;letter-spacing:.16em;color:var(--ash);
-  margin:10px 0 0}
-#bootmark{text-align:center;margin-top:26px}
-#bootmark .bm{font-family:var(--fd);font-weight:700;color:var(--bone);margin:0;
-  font-size:clamp(28px,8vw,64px);letter-spacing:-.01em;
-  text-shadow:3px 0 0 rgba(255,77,109,.75),-3px 0 0 rgba(53,240,160,.75);
-  animation:bglitch .5s steps(2,end) 3}
-#bootmark .bs{font-family:var(--fd);font-size:clamp(8px,2vw,11px);letter-spacing:.3em;
-  color:var(--phos);margin:12px 0 0}
-@keyframes bglitch{0%{transform:translateX(0)}25%{transform:translateX(-4px) skewX(-6deg)}
-  50%{transform:translateX(4px)}75%{transform:translateX(-2px) skewX(3deg)}100%{transform:translateX(0)}}
+#boot{position:fixed;inset:0;z-index:99;background:var(--void);overflow:hidden}
+#boot.gone{opacity:0;pointer-events:none;transition:opacity .7s}
+
+/* the field the recovered faces land in */
+#bootfield{position:absolute;inset:0;pointer-events:none}
+.bfig{position:absolute;display:block;image-rendering:pixelated;
+  opacity:0;transform:scale(.7);
+  transition:opacity .42s ease,transform .52s cubic-bezier(.16,1,.3,1),filter .8s ease}
+.bfig.in{opacity:1;transform:scale(1)}
+#boot.recede .bfig{opacity:.12;filter:brightness(.45) saturate(.4)}
+
+/* the log */
+#boottxt{position:absolute;left:clamp(14px,4vw,54px);top:clamp(52px,11vh,96px);
+  margin:0;z-index:3;max-width:min(430px,46vw);
+  font-family:var(--fm);font-size:clamp(10px,1.5vw,13px);line-height:1.55;
+  color:var(--phos);white-space:pre-wrap;
+  /* the faces pile up behind this, so the log carries its own backing */
+  padding:12px 14px;background:rgba(5,7,10,.74);backdrop-filter:blur(3px);
+  border-left:1px solid var(--phos-d);
+  transition:opacity .5s}
+#boot.recede #boottxt{opacity:0}
+
+/* the faceless one */
+#bootnull{position:absolute;left:50%;top:48%;translate:-50% -50%;z-index:4;
+  opacity:0;transition:opacity .7s ease}
+#boot.reveal #bootnull{opacity:1}
+#bootnull canvas{display:block;image-rendering:pixelated;
+  width:clamp(168px,26vw,300px);height:auto;aspect-ratio:1;
+  transform-origin:50% 37.5%;        /* the head, in grid coordinates */
+  transform:scale(1);
+  transition:transform 2.9s cubic-bezier(.42,0,.58,1),filter 2.9s ease}
+#boot.zoom #bootnull canvas{transform:scale(var(--zoom,6));filter:brightness(1.12)}
+
+#bootcap{position:absolute;left:0;right:0;top:calc(50% + clamp(96px,13vh,150px));
+  z-index:5;margin:0;padding:0 18px;text-align:center;
+  font-family:var(--fd);font-weight:700;
+  font-size:clamp(11px,2.5vw,20px);letter-spacing:.26em;color:var(--phos);
+  opacity:0;transform:translateY(10px);
+  text-shadow:0 0 22px rgba(5,7,10,.98),0 0 44px rgba(5,7,10,.9);
+  transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+#boot.say #bootcap{opacity:1;transform:none}
+
+/* the one tap that lets the sound through */
+#bootgate{position:absolute;inset:0;z-index:8;display:flex;
+  align-items:center;justify-content:center;flex-direction:column;gap:14px;
+  background:var(--void);cursor:pointer;text-align:center;padding:24px}
+#bootgate[hidden]{display:none}
+#bootgate .g1{font-family:var(--fd);font-weight:700;color:var(--bone);
+  font-size:clamp(22px,6vw,42px);letter-spacing:.12em;margin:0;
+  text-shadow:2px 0 0 rgba(255,77,109,.5),-2px 0 0 rgba(53,240,160,.5)}
+#bootgate .g2{font-family:var(--fd);font-size:clamp(9px,2.2vw,12px);
+  letter-spacing:.24em;color:var(--phos);margin:0}
+#bootgate .g2 u{text-decoration:none;animation:blip 1.05s steps(1,end) infinite}
+#boot.flash{background:rgba(20,48,34,.97)}
+
 .bootbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));
-  display:flex;gap:10px;justify-content:center}
+  z-index:6;display:flex;justify-content:center}
 .bootbar button{font-family:var(--fd);font-size:9.5px;letter-spacing:.14em;
-  background:transparent;border:1px solid var(--edge);color:var(--ash);
+  color:var(--ash);background:rgba(5,7,10,.7);border:1px solid var(--edge);
   padding:9px 13px;cursor:pointer}
 .bootbar button:hover{color:var(--phos);border-color:var(--phos-d)}
-#boot.flash{background:rgba(20,48,34,.97)}
-#boot.gone{opacity:0;pointer-events:none;transition:opacity .55s}
-@media(max-width:700px){.bootgrid{grid-template-columns:1fr;gap:20px}
-  #boot pre{min-height:0;font-size:10px}
-  .bootside{order:-1}}
+
+@media(max-width:700px){
+  #boottxt{left:10px;right:10px;top:auto;bottom:calc(54px + env(safe-area-inset-bottom,0px));
+    max-width:none;font-size:9.5px;line-height:1.5;max-height:32vh;overflow:hidden;
+    padding:10px 11px}
+  #bootnull{top:42%}
+  #bootcap{top:calc(42% + 108px);letter-spacing:.18em}
+}
 
 footer{border-top:1px solid var(--edge);padding-block:38px 56px;
   font-size:13px;color:var(--ash)}
@@ -456,19 +497,14 @@ footer{border-top:1px solid var(--edge);padding-block:38px 56px;
 <div id="crt" aria-hidden="true"></div>
 
 <div id="boot" aria-hidden="true">
-  <div class="bootgrid">
-    <pre id="boottxt"></pre>
-    <div class="bootside">
-      <canvas id="bootav" width="192" height="192"></canvas>
-      <p class="bootcap" id="bootcap">AWAITING DECODE</p>
-    </div>
-  </div>
-  <div id="bootmark" hidden>
-    <p class="bm">UNKNOWNS</p>
-    <p class="bs">YOU ARE IN HERE SOMEWHERE</p>
-  </div>
-  <div class="bootbar">
-    <button type="button" id="bootskip">SKIP ▸</button>
+  <div id="bootfield"></div>
+  <pre id="boottxt"></pre>
+  <div id="bootnull"><canvas id="bootav" width="256" height="256"></canvas></div>
+  <p id="bootcap">YOU ARE IN HERE SOMEWHERE</p>
+  <div class="bootbar"><button type="button" id="bootskip">SKIP &#9656;</button></div>
+  <div id="bootgate" role="button" tabindex="0" hidden>
+    <p class="g1">UNKNOWNS</p>
+    <p class="g2"><u>&gt;_</u> PRESS ANY KEY</p>
   </div>
 </div>
 
@@ -1197,6 +1233,14 @@ const SND=(function(){
   return {
     get on(){return on;},
     set(v){on=!!v;if(on)ac();},
+    /* has the browser actually let us make sound yet? */
+    ready(){
+      if(RM)return true;                    /* nothing to play anyway */
+      const a=ac();
+      return !!a&&a.state==="running";
+    },
+    /* call this from inside a real click/keypress - then it is allowed */
+    wake(){const a=ac();if(a&&a.resume)a.resume().catch(()=>{});drop();},
     key(){tone(820+Math.random()*760,.035,.035,"square",1900);},
     ret(){tone(300,.07,.05,"triangle");},
     boom(){tone(90,.34,.10,"sine");tone(136,.22,.045,"sine");},
@@ -1206,30 +1250,71 @@ const SND=(function(){
 
 /* ============ boot ============ */
 (function(){
-  const b=document.getElementById("boot"),t=document.getElementById("boottxt"),
-        av=document.getElementById("bootav"),cap=document.getElementById("bootcap"),
-        mark=document.getElementById("bootmark"),
+  const b=document.getElementById("boot"),
+        t=document.getElementById("boottxt"),
+        field=document.getElementById("bootfield"),
+        av=document.getElementById("bootav"),
+        gate=document.getElementById("bootgate"),
         kBtn=document.getElementById("bootskip");
-  let dead=false;
+  let dead=false,timers=[];
+  const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
   function done(){
     if(dead)return;dead=true;
-    b.classList.add("gone");setTimeout(()=>b.remove(),600);
+    timers.forEach(clearTimeout);
+    b.classList.add("gone");setTimeout(()=>b.remove(),760);
   }
   kBtn.addEventListener("click",done);
+  addEventListener("keydown",function once(e){
+    if(e.key==="Escape")done();
+  });
   if(RM){done();return;}
 
-  /* static in the decode window until the reconstruction lands */
-  let noisy=true;
-  (function fuzz(){
-    if(!noisy)return;
-    const c=av.getContext("2d"),img=c.createImageData(32,32),d=img.data;
-    for(let i=0;i<32*32;i++){const v=Math.random()<.5?0:(Math.random()*70|0);
-      d[i*4]=0;d[i*4+1]=v;d[i*4+2]=v*.4|0;d[i*4+3]=255;}
-    const off2=document.createElement("canvas");off2.width=off2.height=32;
-    off2.getContext("2d").putImageData(img,0,0);
-    c.imageSmoothingEnabled=false;c.drawImage(off2,0,0,av.width,av.height);
-    setTimeout(fuzz,70);
-  })();
+  /* ---- where the faces land ------------------------------------------
+     A jittered grid, minus the middle, so the centre stays clear for the
+     one that has no face. Shuffled, so they arrive all over the place. */
+  function slots(){
+    const w=innerWidth,h=innerHeight,phone=w<700;
+    const cols=phone?3:(w<1100?5:7), rows=4;
+    const out=[];
+    const yLo=phone?6:5, yHi=phone?74:90;     /* phone keeps the log band clear */
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const x=(c+.5)/cols*100+(Math.random()*12-6);
+      const y=yLo+(r+.5)/rows*(yHi-yLo)+(Math.random()*10-5);
+      /* the middle stays empty - that is where the faceless one lands */
+      if(Math.abs(x-50)<(phone?27:17)&&Math.abs(y-(phone?42:48))<(phone?19:24))continue;
+      out.push({x:Math.max(4,Math.min(96,x)),y:Math.max(5,Math.min(phone?78:92,y))});
+    }
+    for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));
+      [out[i],out[j]]=[out[j],out[i]];}
+    return out;
+  }
+  const SLOTS=slots();
+  const phone=innerWidth<700;
+  const SEEDS=[];while(SEEDS.length<SLOTS.length)SEEDS.push(Math.floor(Math.random()*1111)+1);
+  /* a couple of anomalies get in among them, for anyone watching closely */
+  const RARE_AT=new Set([2,5,9].filter(i=>i<SLOTS.length));
+  const RTIERS=["CORRUPTED","SPECTRUM","BEACON"];
+  let spawned=0;
+
+  function spawn(){
+    if(dead||spawned>=SLOTS.length)return;
+    const i=spawned++,sl=SLOTS[i];
+    const px=Math.round((phone?58:88)+Math.random()*(phone?34:62));
+    const cv=document.createElement("canvas");
+    cv.width=cv.height=128;cv.className="bfig";
+    cv.style.width=cv.style.height=px+"px";
+    cv.style.left=sl.x+"%";cv.style.top=sl.y+"%";
+    cv.style.marginLeft=(-px/2)+"px";cv.style.marginTop=(-px/2)+"px";
+    cv.style.zIndex=String(1+(i%2));
+    field.append(cv);
+    let g;
+    if(RARE_AT.has(i))g=rare(RTIERS[i%RTIERS.length],SEEDS[i]*97+13);
+    else g=token(SEEDS[i]*2654435761).g;
+    requestAnimationFrame(()=>{
+      cv.classList.add("in");
+      materialize(cv,g,340+Math.random()*320);
+    });
+  }
 
   const lines=[
    "<_ init ........................................ ok",
@@ -1252,7 +1337,9 @@ const SND=(function(){
    "<_",
    "<_ !! origin of output unresolved",
    "<_ !! no sender field present"];
-  const HOLD={8:520,9:180,15:260,16:420,19:700};
+  const HOLD={8:420,9:150,15:210,16:300,19:520};
+  /* faces start arriving the moment reconstruction does */
+  const SPAWN_FROM=3;
   let li=0,ci=0,buf="";
 
   function step(){
@@ -1260,39 +1347,73 @@ const SND=(function(){
     if(li>=lines.length){finish();return;}
     const L=lines[li];
     if(ci<=L.length){
-      t.textContent=buf+L.slice(0,ci)+"\u2588";
+      t.textContent=buf+L.slice(0,ci)+"█";
       const ch=L[ci-1];
       if(ch&&ch!==" "&&ci%2===0)SND.key();
       ci++;
-      setTimeout(step,li===8?34:9);
+      setTimeout(step,li===8?26:7);
     }else{
       buf+=L+"\n";
       if(li===8){b.classList.add("flash");SND.boom();setTimeout(()=>b.classList.remove("flash"),130);}
       else if(L!=="<_")SND.ret();
-      if(li===15)reveal();
+      if(li>=SPAWN_FROM){
+        spawn();
+        /* past the halfway mark they come in faster than the log does */
+        if(li>10){spawn();at(140,spawn);}
+      }
       li++;ci=0;
-      setTimeout(step,HOLD[li]||(L==="<_"?36:78));
+      setTimeout(step,HOLD[li]||(L==="<_"?30:64));
     }
   }
-  function reveal(){
-    noisy=false;
-    /* the last one to arrive is the empty silhouette - the log says 0 names,
-       and the decode window shows exactly that */
-    const g=rare("NULL",1111);
-    cap.textContent="RECONSTRUCTION 1111";
-    materialize(av,g,1100);
-  }
+
   function finish(){
+    if(dead)return;
     t.textContent=buf;
-    mark.hidden=false;SND.boom();
-    setTimeout(done,2100);
+    /* everything recovered steps back; the one that never resolved steps up */
+    b.classList.add("recede");
+    at(420,()=>{
+      if(dead)return;
+      b.classList.add("reveal");
+      materialize(av,rare("NULL",1111),900);
+      SND.ret();
+    });
+    at(1500,()=>{
+      if(dead)return;
+      /* push the camera into the head until the empty face is the whole screen */
+      const w=av.getBoundingClientRect().width||200;
+      const z=Math.max(5,Math.min(10.5,Math.max(innerWidth,innerHeight)/w*1.95));
+      b.style.setProperty("--zoom",z.toFixed(2));
+      b.classList.add("zoom");SND.boom();
+    });
+    at(2500,()=>{if(!dead)b.classList.add("say");});
+    at(5200,done);
   }
-  setTimeout(step,260);
-  addEventListener("keydown",function once(e){
-    if(e.key==="Escape"||e.key===" "||e.key==="Enter")done();
-    removeEventListener("keydown",once);
-  });
-  setTimeout(done,20000);
+
+  /* ---- start -----------------------------------------------------------
+     Browsers keep audio muted until the visitor has interacted with the
+     page, so if the context is not already running we ask for one key or
+     one tap. That way the typing is never silent. */
+  function begin(){
+    gate.hidden=true;
+    at(180,step);
+  }
+  function openGate(){
+    gate.hidden=false;
+    const touch=matchMedia("(hover:none)").matches||("ontouchstart" in window);
+    if(touch)gate.querySelector(".g2").innerHTML="<u>&gt;_</u> TAP TO BEGIN";
+    const go=e=>{
+      if(e.type==="keydown"&&(e.key==="Tab"||e.key==="Shift"))return;
+      removeEventListener("keydown",go,true);
+      gate.removeEventListener("pointerdown",go);
+      SND.wake();                       /* inside a real gesture: allowed */
+      begin();
+    };
+    addEventListener("keydown",go,true);
+    gate.addEventListener("pointerdown",go);
+    at(45000,done);
+  }
+  if(SND.ready()){begin();}
+  else{openGate();}
 })();
 
 /* the gallery must render even if the data library is blocked */
@@ -1400,6 +1521,22 @@ const WL_WINDOW_MS=3*24*60*60*1000;
         head=$("wl-head"),cdw=$("cdwrap");
   const ADDR=/^(u1|t1|t3|zs1)[a-z0-9]{20,}$/i, HANDLE=/^@?[A-Za-z0-9_]{1,15}$/;
   const TASKS=["t1","t2","t3"].map($);
+
+  /* a step cannot be ticked until its OPEN link has actually been used */
+  (function(){
+    TASKS.forEach(cb=>{
+      if(!cb)return;
+      const row=cb.closest(".task");if(!row)return;
+      const link=row.querySelector(".lk");
+      cb.checked=false;cb.disabled=true;      /* browsers restore old state on reload */
+      row.classList.add("locked");
+      if(!link)return;
+      link.addEventListener("click",()=>{
+        cb.disabled=false;row.classList.remove("locked");
+        link.textContent="OPENED ✓";
+      });
+    });
+  })();
   let cfg={state:"idle",startedAt:0,durationMs:WL_WINDOW_MS,count:0},tick=null;
 
   function addrKind(a){const p=(a||"").toLowerCase();
@@ -1449,6 +1586,8 @@ const WL_WINDOW_MS=3*24*60*60*1000;
     const open=isOpen(),idle=cfg.state==="idle";
     live.hidden=!(open||idle);shut.hidden=(open||idle);cdw.hidden=!open;
     head.textContent=idle?"Whitelist opens soon.":"Whitelist is open.";
+    const lbl=$("wl-lbl");
+    if(lbl)lbl.textContent=idle?"NOT OPEN YET":"APPLICATIONS OPEN";
     btn.disabled=!open;
     if(tick){clearInterval(tick);tick=null;}
     if(open){
@@ -1616,6 +1755,8 @@ const WL_WINDOW_MS=3*24*60*60*1000;
 
   (async function(){
     if(!SB){
+      /* no data layer: never leave the form looking open, it would just fail */
+      cfg.state="idle";paintWindow();
       say("Can't reach the list from this browser. An extension may be blocking it.");
       const c=$("ck-msg");if(c)c.textContent="Can't reach the list from this browser.";
       gate("Can't reach the sign-in service from this browser.");
